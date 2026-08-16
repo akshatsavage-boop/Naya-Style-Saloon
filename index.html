@@ -445,9 +445,9 @@ table.list td.a{color:#5A4E33;font-size:14px}
   <!-- track table -->
   <div class="tracks">
     <h3>आजको गीत सूची</h3>
-    <p class="note">नमूना सूची — SAMPLE TRACKS ONLY. Verify every title/artist pairing and add real YouTube video IDs before you ship.</p>
+    <p class="note" id="listNote">LOADING PLAYLIST FROM YOUTUBE...</p>
     <table class="list">
-      <thead><tr><th></th><th>SONG</th><th style="text-align:right">TIME</th></tr></thead>
+      <thead><tr><th></th><th>SONG</th><th style="text-align:right"></th></tr></thead>
       <tbody id="tbody"></tbody>
     </table>
   </div>
@@ -467,118 +467,203 @@ table.list td.a{color:#5A4E33;font-size:14px}
 <div class="chin"><b>NAYA STYLE 14"</b><span class="led"></span></div>
 
 <script>
-/* =========================================================
-   DEMO_MODE = true  → simulated playback, see the UI work
-   DEMO_MODE = false → real YouTube IFrame playback
-   Then: add real `id` values, uncomment the API tag at the end.
-   Keep the player visible in the mirror — YouTube's terms
-   require it, and here it reads as the reflection.
-   ========================================================= */
-const DEMO_MODE = true;
+/* ==========================================================
+   NAYA STYLE SALOON — playlist edition
 
-/* SAMPLE — replace with your curated list */
-const TRACKS = [
-  { t:'परेली',                a:'१९७४ ए.डी.',   len:'4:32', secs:272, id:'' },
-  { t:'यो निष्ठुर मनले',       a:'दीप श्रेष्ठ',    len:'5:10', secs:310, id:'' },
-  { t:'तुम्हें अपना बनाने की',  a:'कुमार सानु',    len:'5:24', secs:324, id:'' },
-  { t:'सल्लघारी',             a:'नेपथ्य',       len:'4:48', secs:288, id:'' },
-  { t:'यो समझिने मन छ',       a:'नारायण गोपाल', len:'6:02', secs:362, id:'' },
-  { t:'एक लड़की को देखा',      a:'कुमार सानु',    len:'4:15', secs:255, id:'' },
-  { t:'संसार',                a:'कब्वेब',       len:'4:56', secs:296, id:'' }
-];
+   To add songs: add them to your YouTube playlist.
+   Nothing in this file needs to change ever again.
+   ========================================================== */
 
-let idx=0, playing=false, elapsed=0, ticker=null, player=null;
+/* ↓↓↓ PASTE YOUR YOUTUBE PLAYLIST ID BETWEEN THE QUOTES ↓↓↓ */
+const PLAYLIST_ID = '';
+/* ↑↑↑ e.g. 'PLrAKWdKtQwPqZ8vX3nT2mLbY5cH1jR9sD' ↑↑↑ */
+
+const SHUFFLE = false;   // set to true to randomise the order
+
+/* OPTIONAL — nicer names than YouTube's.
+   Key is the video ID, value is what the site shows.
+   Anything not listed here falls back to the YouTube title. */
+const TITLES = {
+  // 'dQw4w9WgXcQ': { t:'परेली', a:'१९७४ ए.डी.' },
+};
+
+let player = null, ids = [], meta = {}, ticker = null, ready = false;
 const $ = s => document.querySelector(s);
 const fmt = s => Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
 
-/* hit counter — odometer digits */
+/* visitor counter — odometer digits */
 (function(){
   const n = String(Math.floor(4000 + Math.random()*900)).padStart(6,'0');
   $('#hits').innerHTML = n.split('').map(d => `<b>${d}</b>`).join('');
 })();
 
-/* track table */
-const tbody = $('#tbody');
-TRACKS.forEach((tr,i) => {
-  const row = document.createElement('tr');
-  row.innerHTML = `<td class="n">${String(i+1).padStart(2,'0')}</td>
-    <td>${tr.t}<br><span class="a">${tr.a}</span></td>
-    <td class="d">${tr.len}</td>`;
-  row.addEventListener('click', () => { load(i); play(); });
-  tbody.appendChild(row);
-});
+/* strip YouTube's clutter: "| Official Video", "(HD)", "[Full Song]" */
+function clean(s){
+  if(!s) return '';
+  return s
+    .replace(/[\(\[][^\)\]]*(official|video|audio|hd|4k|lyric|full|song|mv|remaster)[^\)\]]*[\)\]]/gi,'')
+    .replace(/\s*\|.*$/,'')
+    .replace(/\s*[-–—]\s*(official|full|lyrical).*$/i,'')
+    .replace(/\s{2,}/g,' ')
+    .trim();
+}
 
-function render(){
-  const tr = TRACKS[idx];
-  $('#title').textContent = tr.t;
-  $('#artist').textContent = tr.a;
-  $('#side').textContent = `SIDE ${idx<4?'A':'B'} · TRACK ${String(idx+1).padStart(2,'0')}`;
-  $('#lcdTitle').textContent = tr.t;
-  $('#lcdState').textContent = playing ? '▶ PLAYING' : '❚❚ PAUSED';
-  $('#pIcon').innerHTML = playing
-    ? '<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>'
-    : '<path d="M7 4l13 8-13 8z"/>';
-  [...tbody.children].forEach((r,i) => r.classList.toggle('on', i===idx));
-  tick();
+function nameFor(id){
+  if(TITLES[id]) return TITLES[id];
+  if(meta[id])   return meta[id];
+  return null;
 }
-function tick(){
-  const tr = TRACKS[idx];
-  $('#bar').style.width = Math.min(100,(elapsed/tr.secs)*100)+'%';
-  $('#clock').textContent = `${fmt(elapsed)} / ${tr.len}`;
+
+/* ---------- YouTube boot ---------- */
+function onYouTubeIframeAPIReady(){
+  if(!PLAYLIST_ID){
+    $('#title').textContent = 'प्लेलिस्ट आईडी छैन';
+    $('#artist').textContent = 'Add your playlist ID at the top of index.html';
+    $('#listNote').textContent = 'NO PLAYLIST ID SET — see the top of the script in index.html';
+    return;
+  }
+  player = new YT.Player('player', {
+    playerVars:{
+      listType:'playlist',
+      list:PLAYLIST_ID,
+      controls:0, modestbranding:1, rel:0, playsinline:1, autoplay:0
+    },
+    events:{ onReady:onReady, onStateChange:onState, onError:onErr }
+  });
 }
-function play(){
-  playing = true;
-  if(!DEMO_MODE && player) player.playVideo();
+
+function onReady(){
+  ready = true;
+  player.setLoop(true);
+  if(SHUFFLE) player.setShuffle(true);
+  grabList();
+}
+
+/* the playlist array isn't there instantly — poll for it */
+function grabList(tries){
+  tries = tries || 0;
+  const list = player.getPlaylist();
+  if(list && list.length){
+    ids = list;
+    buildTable();
+    $('#listNote').textContent = ids.length + ' SONGS IN TODAY\'S PLAYLIST · UPDATED FROM YOUTUBE';
+  } else if(tries < 25){
+    setTimeout(() => grabList(tries+1), 400);
+  } else {
+    $('#listNote').textContent = 'COULD NOT LOAD PLAYLIST — check the ID, and that the playlist is Public or Unlisted';
+  }
+}
+
+function buildTable(){
+  const tbody = $('#tbody');
+  tbody.innerHTML = '';
+  ids.forEach((id,i) => {
+    const nm = nameFor(id);
+    const row = document.createElement('tr');
+    row.dataset.id = id;
+    row.innerHTML = `<td class="n">${String(i+1).padStart(2,'0')}</td>
+      <td class="song">${nm ? nm.t : '—'}<br><span class="a">${nm ? nm.a : ''}</span></td>
+      <td class="d"></td>`;
+    row.addEventListener('click', () => { player.playVideoAt(i); player.playVideo(); });
+    tbody.appendChild(row);
+  });
+  markCurrent();
+}
+
+/* ---------- now playing ---------- */
+function onState(e){
+  const s = e.data;
+  if(s === YT.PlayerState.PLAYING){
+    $('#lcdState').textContent = '▶ PLAYING';
+    $('#pIcon').innerHTML = '<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>';
+    startTicker();
+  } else if(s === YT.PlayerState.PAUSED){
+    $('#lcdState').textContent = '❚❚ PAUSED';
+    $('#pIcon').innerHTML = '<path d="M7 4l13 8-13 8z"/>';
+    clearInterval(ticker);
+  } else if(s === YT.PlayerState.BUFFERING){
+    $('#lcdState').textContent = '·· LOADING';
+  }
+  if(s === YT.PlayerState.PLAYING || s === YT.PlayerState.BUFFERING) showTrack();
+}
+
+function showTrack(){
+  const d = player.getVideoData ? player.getVideoData() : null;
+  if(!d || !d.video_id) return;
+  const id = d.video_id;
+
+  /* remember YouTube's own title so the table fills in as songs play */
+  if(!meta[id] && d.title){
+    meta[id] = { t: clean(d.title), a: (d.author || '').replace(/\s*-\s*Topic$/,'') };
+    const row = document.querySelector(`tr[data-id="${id}"] .song`);
+    if(row && !TITLES[id]) row.innerHTML = `${meta[id].t}<br><span class="a">${meta[id].a}</span>`;
+  }
+
+  const nm = nameFor(id) || { t: clean(d.title), a: d.author || '' };
+  $('#title').textContent  = nm.t;
+  $('#artist').textContent = nm.a;
+  $('#lcdTitle').textContent = nm.t;
+
+  const i = player.getPlaylistIndex();
+  const half = Math.ceil((ids.length || 2) / 2);
+  $('#side').textContent = `SIDE ${i < half ? 'A' : 'B'} · TRACK ${String(i+1).padStart(2,'0')}`;
+  markCurrent();
+}
+
+function markCurrent(){
+  if(!player || !player.getPlaylistIndex) return;
+  const i = player.getPlaylistIndex();
+  [...$('#tbody').children].forEach((r,n) => r.classList.toggle('on', n === i));
+}
+
+/* a video with embedding switched off: skip past it */
+function onErr(){
+  $('#lcdState').textContent = '!! SKIPPING';
+  setTimeout(() => { player.nextVideo(); player.playVideo(); }, 700);
+}
+
+/* ---------- progress ---------- */
+function startTicker(){
   clearInterval(ticker);
   ticker = setInterval(() => {
-    elapsed++;
-    if(elapsed >= TRACKS[idx].secs) return load(idx+1);
-    tick();
-  },1000);
-  render();
+    if(!player.getDuration) return;
+    const cur = player.getCurrentTime() || 0;
+    const dur = player.getDuration() || 0;
+    if(!dur) return;
+    $('#bar').style.width = Math.min(100,(cur/dur)*100)+'%';
+    $('#clock').textContent = `${fmt(cur)} / ${fmt(dur)}`;
+  }, 500);
 }
-function pause(){
-  playing = false;
-  if(!DEMO_MODE && player) player.pauseVideo();
-  clearInterval(ticker);
-  render();
-}
-function load(i){
-  idx = (i + TRACKS.length) % TRACKS.length;
-  elapsed = 0;
-  if(!DEMO_MODE && player && TRACKS[idx].id) player.loadVideoById(TRACKS[idx].id);
-  playing ? play() : render();
-}
-$('#play').addEventListener('click', () => playing ? pause() : play());
-$('#next').addEventListener('click', () => load(idx+1));
-$('#prev').addEventListener('click', () => elapsed>3 ? (elapsed=0, render()) : load(idx-1));
 
-document.addEventListener('keydown', e => {
-  if(e.target.closest('button,tr')) return;
-  if(e.code==='Space'){ e.preventDefault(); playing?pause():play(); }
-  if(e.code==='ArrowRight') load(idx+1);
-  if(e.code==='ArrowLeft') load(idx-1);
+/* ---------- buttons ---------- */
+$('#play').addEventListener('click', () => {
+  if(!ready) return;
+  player.getPlayerState() === YT.PlayerState.PLAYING ? player.pauseVideo() : player.playVideo();
+});
+$('#next').addEventListener('click', () => { if(ready){ player.nextVideo(); player.playVideo(); } });
+$('#prev').addEventListener('click', () => {
+  if(!ready) return;
+  if(player.getCurrentTime() > 3) player.seekTo(0);
+  else { player.previousVideo(); player.playVideo(); }
 });
 
-/* CRT power-on: white line swells open, then the page arrives */
+document.addEventListener('keydown', e => {
+  if(!ready || e.target.closest('button,tr')) return;
+  if(e.code === 'Space'){ e.preventDefault(); $('#play').click(); }
+  if(e.code === 'ArrowRight') $('#next').click();
+  if(e.code === 'ArrowLeft')  $('#prev').click();
+});
+
+/* ---------- CRT power-on ---------- */
 setTimeout(() => $('#enter').classList.add('ready'), 260);
 $('#enterBtn').addEventListener('click', () => {
   $('#enter').classList.add('off');
-  setTimeout(() => { $('#enter').style.display='none'; play(); }, 520);
+  setTimeout(() => {
+    $('#enter').style.display = 'none';
+    if(ready) player.playVideo();     /* the click is the gesture browsers require */
+  }, 520);
 });
-
-render();
-
-/* ---- real YouTube playback: uncomment the tag below, then this ----
-function onYouTubeIframeAPIReady(){
-  player = new YT.Player('player',{
-    videoId: TRACKS[0].id,
-    playerVars:{controls:0,modestbranding:1,rel:0,playsinline:1},
-    events:{onStateChange: e => { if(e.data===YT.PlayerState.ENDED) load(idx+1); }}
-  });
-}
-------------------------------------------------------------------- */
 </script>
-<!-- <script src="https://www.youtube.com/iframe_api"></script> -->
+<script src="https://www.youtube.com/iframe_api"></script>
 </body>
 </html>
