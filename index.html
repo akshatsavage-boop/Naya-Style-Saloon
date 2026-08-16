@@ -3,474 +3,298 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>*** NAYA STYLE HAIR CUTTING SALOON - Official Homepage ***</title>
+<title>नयाँ स्टाइल सैलुन — Naya Style Saloon</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Martel:wght@400;600;800&family=VT323&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Martel:wght@600;800;900&family=VT323&display=swap" rel="stylesheet">
 <style>
 :root{
-  --tile:#1C463E;
-  --paper:#E9DCBC;
-  --paper-2:#D6C79F;
-  --red:#A62B20;
-  --maroon:#5A1C16;
-  --brass:#D19A2E;
-  --ink:#211A10;
-  --lcd:#8CC63F;
-  --lcd-bg:#101A0C;
-  --link:#0000EE;
-  --visited:#551A8B;
-
-  /* cassette deck */
-  --case:#D9CFB2;
-  --case-hi:#F0E8D0;
-  --case-lo:#A79E82;
-  --slate:#2B2A26;
-  --chrome:#B8B4A6;
-
+  --paper:#EFE4C6;
+  --paper-2:#D8CBA6;
+  --red:#B03428;
+  --maroon:#5E1E17;
+  --brass:#E0A73A;
+  --ink:#1B150C;
+  --case:#E4DABC;
+  --case-lo:#A89E80;
   --dev:'Martel',serif;
-  --serif:'Times New Roman',Times,serif;
-  --lcdf:'VT323',monospace;
   --mono:'Courier New',Courier,monospace;
+  --lcdf:'VT323',monospace;
   --hand:'Caveat',cursive;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:#080A09;font-family:var(--serif);color:var(--ink);font-size:15px;padding:14px}
-a{color:var(--link)} a:visited{color:var(--visited)}
-button{font-family:inherit;cursor:pointer;color:inherit;border:none;background:none}
-:focus-visible{outline:2px dotted var(--brass);outline-offset:2px}
+html,body{height:100%;overflow:hidden}
+body{background:#0A0806;font-family:var(--dev);color:var(--paper)}
+button{font-family:inherit;color:inherit;background:none;border:none;cursor:pointer}
+:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
 
-/* ============ CRT ============ */
-.crt{
-  position:relative;max-width:1000px;margin:0 auto;
-  border:16px solid #C6BFA8;border-radius:22px;background:#0E1512;
-  box-shadow:inset 0 0 0 4px #6F6A58, 0 0 0 3px #4A4639, 0 26px 70px rgba(0,0,0,.9);
-  padding:14px;overflow:hidden;
+/* ============ full-bleed backdrop ============ */
+.scene{position:fixed;inset:0;overflow:hidden;z-index:0;background:#0A0806}
+#player{
+  position:absolute;top:50%;left:50%;
+  width:100vw;height:56.25vw;min-height:100vh;min-width:177.78vh;
+  transform:translate(-50%,-50%) scale(1.14);
+  border:0;pointer-events:none;
+  filter:blur(15px) saturate(.75) sepia(.3) brightness(.5);
+  animation:drift 46s ease-in-out infinite alternate;
 }
-.screen{position:relative;overflow:hidden;border-radius:9px;background:var(--tile);min-height:400px}
-.screen::after{
-  content:'';position:absolute;inset:0;z-index:60;pointer-events:none;
+@keyframes drift{from{transform:translate(-50%,-50%) scale(1.14)}to{transform:translate(-52%,-49%) scale(1.26)}}
+
+/* optional painted backdrop — see SCENE_IMAGE in the script */
+#scenepic{
+  position:absolute;inset:0;background-size:cover;background-position:center;
+  opacity:0;transition:opacity 1.2s ease;animation:drift 46s ease-in-out infinite alternate;
+}
+/* dusk wash + vignette: the warmth that makes it feel like evening */
+.scene::after{
+  content:'';position:absolute;inset:0;pointer-events:none;
   background:
-    linear-gradient(rgba(18,30,26,0) 50%, rgba(0,0,0,.26) 50%),
-    linear-gradient(90deg, rgba(255,0,0,.05), rgba(0,255,0,.02), rgba(0,0,255,.05)),
-    radial-gradient(130% 100% at 50% 0%, rgba(255,255,255,.08) 0%, transparent 42%),
-    radial-gradient(140% 120% at 50% 50%, transparent 54%, rgba(0,0,0,.5) 100%);
-  background-size:100% 3px, 4px 100%, 100% 100%, 100% 100%;
-  animation:flick 5.5s steps(60) infinite;
+    linear-gradient(rgba(24,10,30,.34) 0%, rgba(70,26,14,.24) 45%, rgba(8,6,5,.86) 100%),
+    radial-gradient(70% 55% at 50% 34%, rgba(224,167,58,.16), transparent 70%),
+    radial-gradient(130% 120% at 50% 50%, transparent 42%, rgba(6,5,4,.9) 100%);
 }
-@keyframes flick{0%,97%{opacity:.85}98%{opacity:.6}99%{opacity:.95}100%{opacity:.8}}
-.chin{
-  max-width:1000px;margin:0 auto;height:36px;
-  background:linear-gradient(to bottom,#C6BFA8,#9A947E);
-  border:3px solid #4A4639;border-top:none;border-radius:0 0 16px 16px;
-  display:flex;align-items:center;justify-content:space-between;padding:0 26px;
+/* film grain */
+.grain{
+  position:fixed;inset:-50%;z-index:1;pointer-events:none;opacity:.12;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23g)'/%3E%3C/svg%3E");
+  animation:grain .7s steps(3) infinite;
 }
-.chin b{font-family:var(--mono);font-size:10px;letter-spacing:.28em;color:#4A4639}
-.led{width:9px;height:9px;border-radius:50%;background:#6ADB4A;box-shadow:0 0 9px #6ADB4A}
-
-.page{
-  position:relative;z-index:2;padding-bottom:4px;background-color:var(--tile);
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Crect width='48' height='48' fill='%231C463E'/%3E%3Cpath d='M0 0h24v24H0z' fill='%23173931'/%3E%3Cpath d='M24 24h24v24H24z' fill='%23173931'/%3E%3Ccircle cx='12' cy='12' r='2' fill='%23D19A2E' opacity='.28'/%3E%3Ccircle cx='36' cy='36' r='2' fill='%23D19A2E' opacity='.28'/%3E%3C/svg%3E");
-}
-
-/* ============ banner ============ */
-.banner{background:linear-gradient(to bottom,var(--red),#7E1E16);border-bottom:5px ridge var(--brass);padding:16px 10px 12px;text-align:center}
-.wordart{
-  font-family:var(--dev);font-weight:800;font-size:clamp(22px,4.6vw,42px);line-height:1.05;color:var(--brass);
-  text-shadow:2px 0 0 #7E1E16, 3px 3px 0 var(--maroon), 5px 5px 0 rgba(0,0,0,.55), -1px 0 0 rgba(255,90,60,.5);
-  transform:rotate(-1.2deg);
-}
-.wordart-sub{font-family:var(--serif);font-weight:bold;font-size:clamp(10px,1.8vw,14px);letter-spacing:.36em;color:#F0D9A8;margin-top:9px;text-shadow:1px 1px 0 var(--maroon)}
-.newbadge{display:inline-block;font-family:var(--mono);font-weight:bold;font-size:10px;background:#F2E23A;color:#8E1109;padding:2px 6px;border:2px outset #F7F0A0;margin-left:8px;vertical-align:super;animation:blink 1s steps(2) infinite}
-@keyframes blink{50%{opacity:0}}
-.marquee{background:var(--ink);border-top:2px solid var(--brass);border-bottom:2px solid var(--brass);overflow:hidden;white-space:nowrap;padding:5px 0}
-.marquee p{display:inline-block;padding-left:100%;font-family:var(--dev);font-size:16px;color:var(--brass);animation:slide 22s linear infinite}
-@keyframes slide{to{transform:translateX(-100%)}}
+@keyframes grain{0%{transform:translate(0,0)}33%{transform:translate(-2%,2%)}66%{transform:translate(2%,-2%)}}
 
 /* ============ layout ============ */
-.grid{display:grid;grid-template-columns:190px minmax(0,1fr) 180px;gap:9px;padding:11px;align-items:start}
-.cell{background:var(--paper);border:4px outset var(--paper-2);padding:9px}
-.cell h3{font-family:var(--dev);font-weight:800;font-size:17px;text-align:center;background:var(--maroon);color:var(--brass);padding:4px;margin:-9px -9px 9px;border-bottom:3px ridge var(--brass)}
-.rates{width:100%;border-collapse:collapse;font-family:var(--dev)}
-.rates td{padding:4px 5px;font-size:15px;border-bottom:1px dotted #8E8264}
-.rates td:last-child{text-align:right;font-weight:600;color:var(--maroon);white-space:nowrap}
-.rates tr:nth-child(odd){background:rgba(210,190,140,.35)}
-.construction{margin-top:11px;text-align:center;font-family:var(--mono);font-size:10px;color:var(--maroon);line-height:1.5}
-.bars{height:14px;margin-bottom:6px;background:repeating-linear-gradient(45deg,#F2C21E 0 9px,#231C10 9px 18px);border:1px solid #231C10}
-
-/* ============================================================
-   THE CASSETTE DECK
-   ============================================================ */
-.deckunit{
-  position:relative;padding:14px 14px 16px;
-  background:linear-gradient(160deg,var(--case-hi) 0%, var(--case) 34%, var(--case-lo) 100%);
-  border:5px outset var(--case-hi);
-  box-shadow:0 14px 34px rgba(0,0,0,.5), inset 0 2px 0 rgba(255,255,255,.55);
+.stage{
+  position:relative;z-index:3;height:100%;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:70px 20px 26px;text-align:center;
 }
-/* corner screws */
-.deckunit::before,.deckunit::after{
-  content:'';position:absolute;width:9px;height:9px;border-radius:50%;
-  background:radial-gradient(circle at 35% 30%, #EFE8D2, #7C755E);
-  box-shadow:inset 0 0 0 1px rgba(0,0,0,.35);
+.topbar{
+  position:fixed;top:0;left:0;right:0;z-index:6;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:16px 22px;pointer-events:none;
 }
-.deckunit::before{top:6px;left:6px}
-.deckunit::after{top:6px;right:6px}
-
-.brandplate{
-  display:flex;align-items:center;justify-content:space-between;gap:8px;
-  margin-bottom:11px;padding:0 6px;
-}
-.brandplate .bname{
-  font-family:var(--mono);font-weight:bold;font-size:11px;letter-spacing:.2em;color:#4A4433;
-}
-.brandplate .lamps{display:flex;align-items:center;gap:7px}
-.lamp{width:8px;height:8px;border-radius:50%;background:#6B6553;box-shadow:inset 0 1px 2px rgba(0,0,0,.5)}
-.lamp.on{background:#E23B2B;box-shadow:0 0 9px #E23B2B}
-.lamp.green.on{background:#5CDB4A;box-shadow:0 0 9px #5CDB4A}
-
-/* ---- the door: video behind, cassette in front ---- */
-.door{
-  position:relative;width:100%;aspect-ratio:16/10.4;overflow:hidden;
-  background:#0B0E0C;
-  border:7px inset #6E684F;
-  box-shadow:inset 0 0 34px rgba(0,0,0,.95);
-}
-#player{
-  position:absolute;top:50%;left:50%;width:100%;height:100%;border:0;
-  transform:translate(-50%,-50%) scale(1.28);z-index:1;pointer-events:none;
-  filter:sepia(.3) saturate(.85) contrast(1.05) brightness(.8);
-}
-.shield{position:absolute;inset:0;z-index:9;background:transparent}
-/* smoked plastic + reflection on the door */
-.door::after{
-  content:'';position:absolute;inset:0;z-index:8;pointer-events:none;
-  background:
-    linear-gradient(118deg, transparent 30%, rgba(255,255,255,.1) 43%, rgba(255,255,255,.04) 48%, transparent 58%),
-    radial-gradient(120% 100% at 50% 0%, rgba(255,255,255,.07), transparent 45%),
-    linear-gradient(rgba(10,14,11,.32), rgba(10,14,11,.5));
+.clock{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;letter-spacing:.1em;color:rgba(239,228,198,.8)}
+.clock i{width:8px;height:8px;border-radius:50%;background:#5CDB4A;box-shadow:0 0 9px #5CDB4A}
+.credit{
+  font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:rgba(239,228,198,.6);
+  pointer-events:auto;text-decoration:none;border-bottom:1px dotted rgba(239,228,198,.4);
 }
 
-/* ---- the cassette ---- */
-.cassette{
-  position:absolute;z-index:5;left:8%;right:8%;top:11%;bottom:11%;
-  background:linear-gradient(165deg, rgba(38,36,32,.82), rgba(20,19,17,.88));
-  border:2px solid rgba(120,114,96,.55);
-  border-radius:5px;
-  box-shadow:0 10px 22px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.14);
-  display:flex;flex-direction:column;
-  transition:transform .35s ease, opacity .35s ease;
+.hero{margin-bottom:auto;margin-top:auto}
+.hero h1{
+  font-family:var(--dev);font-weight:900;
+  font-size:clamp(44px,10.5vw,148px);line-height:.92;letter-spacing:-.01em;
+  color:var(--paper);
+  text-shadow:
+    4px 4px 0 var(--maroon),
+    7px 7px 0 rgba(0,0,0,.42),
+    0 0 70px rgba(224,167,58,.32);
 }
-/* five screw dimples */
-.cassette .scr{position:absolute;width:5px;height:5px;border-radius:50%;background:rgba(0,0,0,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
-.cassette .scr.a{top:5px;left:5px}   .cassette .scr.b{top:5px;right:5px}
-.cassette .scr.c{bottom:5px;left:5px} .cassette .scr.d{bottom:5px;right:5px}
+.hero p{
+  font-family:var(--dev);font-weight:600;
+  font-size:clamp(13px,1.9vw,21px);color:var(--brass);
+  margin-top:22px;letter-spacing:.02em;
+  text-shadow:0 2px 14px rgba(0,0,0,.9);
+}
+.hero small{
+  display:block;font-family:var(--mono);font-size:clamp(9px,1.1vw,12px);
+  letter-spacing:.22em;color:rgba(239,228,198,.55);margin-top:11px;
+}
 
-/* handwritten label */
-.jcard{
-  margin:7px 7px 0;padding:5px 8px;flex:none;
-  background:linear-gradient(to bottom,#EFE6C8,#DCCFA8);
-  border:1px solid rgba(0,0,0,.35);border-radius:2px;
-  box-shadow:0 2px 5px rgba(0,0,0,.45);
-  min-height:52px;display:flex;flex-direction:column;justify-content:center;
+/* ============ floating cassette card ============ */
+.card{
+  width:min(660px,100%);flex:none;
+  background:linear-gradient(165deg, var(--case) 0%, #CFC4A4 60%, var(--case-lo) 100%);
+  border:4px solid var(--maroon);
+  border-radius:16px;
+  padding:15px 17px 13px;
+  box-shadow:0 22px 60px rgba(0,0,0,.75), inset 0 2px 0 rgba(255,255,255,.6);
 }
-.jcard .side{font-family:var(--mono);font-size:8px;letter-spacing:.3em;color:#8A7A50}
-.jcard .t{
-  font-family:var(--hand);font-weight:700;font-size:clamp(17px,2.5vw,25px);line-height:1.1;
-  color:#1E1A10;margin-top:1px;
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+.card .head{
+  font-family:var(--mono);font-weight:bold;font-size:11px;letter-spacing:.32em;
+  color:var(--maroon);text-align:center;margin-bottom:12px;
 }
-.jcard .a{font-family:var(--hand);font-weight:500;font-size:clamp(13px,1.8vw,17px);color:#5A4E33;line-height:1.1}
-/* Devanagari has no handwriting face — fall back to the serif */
-.jcard:lang(ne) .t{font-family:var(--dev)}
+.card .head b{color:var(--red)}
 
-/* window with spools */
-.window{
-  flex:1;margin:6px 12px 10px;position:relative;
-  background:rgba(6,8,6,.34);
-  border:1px solid rgba(0,0,0,.5);border-radius:3px;
+.row{display:flex;align-items:center;gap:14px}
+
+/* mini cassette with turning spools */
+.tape{
+  position:relative;flex:none;width:104px;height:68px;border-radius:5px;
+  background:linear-gradient(165deg,#332F27,#191712);
+  border:2px solid #6B6350;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16), 0 3px 8px rgba(0,0,0,.5);
+  overflow:hidden;
+  transition:transform .3s ease, opacity .3s ease;
+}
+.tape.out{transform:translateY(120%) rotate(4deg);opacity:0}
+.tape.in{transform:translateY(-120%) rotate(-4deg);opacity:0;transition:none}
+.tape .art{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.4}
+.tape .strip{
+  position:absolute;left:5px;right:5px;top:5px;height:15px;border-radius:2px;
+  background:linear-gradient(to bottom,#EFE6C8,#D6C79F);
+  font-family:var(--hand);font-weight:700;font-size:11px;color:#3A3020;
+  display:flex;align-items:center;justify-content:center;overflow:hidden;white-space:nowrap;
+}
+.tape .win{
+  position:absolute;left:9px;right:9px;bottom:7px;top:26px;
+  background:rgba(4,6,4,.5);border-radius:2px;
   display:flex;align-items:center;justify-content:space-around;
-  box-shadow:inset 0 2px 7px rgba(0,0,0,.6);
+  box-shadow:inset 0 2px 5px rgba(0,0,0,.7);
 }
 .spool{
-  position:relative;width:23%;aspect-ratio:1;border-radius:50%;
+  width:26px;height:26px;border-radius:50%;
   background:
-    radial-gradient(circle at 50% 50%, #C9C2AE 0 26%, rgba(0,0,0,0) 27%),
-    conic-gradient(#2A2620 0 8%, #6B6350 8% 16%, #2A2620 16% 24%, #6B6350 24% 32%,
-                   #2A2620 32% 40%, #6B6350 40% 48%, #2A2620 48% 56%, #6B6350 56% 64%,
-                   #2A2620 64% 72%, #6B6350 72% 80%, #2A2620 80% 88%, #6B6350 88% 100%);
-  box-shadow:inset 0 0 0 2px rgba(0,0,0,.6), 0 2px 6px rgba(0,0,0,.5);
+    radial-gradient(circle at 50% 50%, #CFC7B0 0 27%, rgba(0,0,0,0) 28%),
+    conic-gradient(#2A2620 0 8%, #6E6553 8% 16%, #2A2620 16% 24%, #6E6553 24% 32%,
+                   #2A2620 32% 40%, #6E6553 40% 48%, #2A2620 48% 56%, #6E6553 56% 64%,
+                   #2A2620 64% 72%, #6E6553 72% 80%, #2A2620 80% 88%, #6E6553 88% 100%);
+  box-shadow:inset 0 0 0 2px rgba(0,0,0,.6);
 }
-/* the wound tape around each hub */
-.spool::before{
-  content:'';position:absolute;inset:-34%;border-radius:50%;
-  background:radial-gradient(circle, #241F18 0 46%, rgba(36,31,24,.15) 47%, transparent 62%);
-  z-index:-1;
-}
-.playing .spool{animation:reel 2.6s linear infinite}
-.playing .spool.right{animation-duration:3.4s}
+.playing .spool{animation:reel 2.4s linear infinite}
+.playing .spool:last-child{animation-duration:3.2s}
 @keyframes reel{to{transform:rotate(360deg)}}
-/* tape ribbon stretched between them */
-.ribbon{position:absolute;left:22%;right:22%;top:50%;height:15%;transform:translateY(-50%);background:linear-gradient(to bottom,#1C1812,#332C22);opacity:.85}
 
-/* cassette swap animation */
-.cassette.out{transform:translateY(115%) rotate(2deg);opacity:0}
-.cassette.in{transform:translateY(-115%) rotate(-2deg);opacity:0;transition:none}
+/* title block */
+.meta{flex:1;min-width:0;text-align:left}
+.meta .t{
+  font-family:var(--dev);font-weight:800;font-size:19px;line-height:1.2;color:var(--ink);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.meta .a{font-family:var(--dev);font-size:15px;color:#6A5B3C;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
-/* ---- meters + counter row ---- */
-.gauges{display:flex;gap:9px;margin-top:11px;align-items:stretch}
-.vu{
-  flex:1;position:relative;height:52px;overflow:hidden;
-  background:linear-gradient(to bottom,#E8DFBE,#C6BB94);
-  border:3px inset #8A8268;
+/* round transport buttons */
+.keys{display:flex;align-items:center;gap:9px;flex:none}
+.kbtn{
+  width:44px;height:44px;border-radius:50%;display:grid;place-items:center;
+  background:linear-gradient(to bottom,#F4ECD4,#CFC4A4);
+  border:2px solid var(--maroon);
+  box-shadow:0 4px 0 rgba(94,30,23,.6);
+  transition:transform .06s, box-shadow .06s;
 }
-.vu .scale{position:absolute;left:0;right:0;top:7px;text-align:center;font-family:var(--mono);font-size:7px;letter-spacing:.16em;color:#6B5F45}
-.vu .needle{
-  position:absolute;bottom:5px;left:50%;width:2px;height:34px;background:#8E1109;
-  transform-origin:50% 100%;transform:rotate(-42deg);transition:transform .18s ease-out;
-}
-.vu .pin{position:absolute;bottom:2px;left:50%;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:#4A4433}
-.counter-box{
-  flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
-  padding:0 10px;background:linear-gradient(to bottom,#BCB49A,#9A9179);border:3px inset #8A8268;
-}
-.counter-box small{font-family:var(--mono);font-size:7px;letter-spacing:.18em;color:#3E382A}
-.tapecount{display:flex;gap:2px}
-.tapecount b{
-  font-family:var(--lcdf);font-size:21px;color:#EFE6C8;background:#22201A;
-  padding:0 4px;min-width:17px;text-align:center;box-shadow:inset 0 2px 4px rgba(0,0,0,.7);
-}
+.kbtn:active,.kbtn.down{transform:translateY(4px);box-shadow:0 0 0 rgba(94,30,23,.6), inset 0 2px 6px rgba(0,0,0,.3)}
+.kbtn svg{width:16px;height:16px;fill:var(--maroon)}
+.kbtn.main{width:58px;height:58px;background:linear-gradient(to bottom,var(--brass),#C08A24);border-color:var(--maroon)}
+.kbtn.main svg{width:21px;height:21px;fill:var(--maroon)}
 
-/* ---- transport keys ---- */
-.transport{display:flex;gap:6px;margin-top:11px}
-.tkey{
-  flex:1;height:44px;display:grid;place-items:center;gap:2px;
-  background:linear-gradient(to bottom,#EDE5CC,#B4AC90);
-  border:4px outset #F2ECD6;
-  box-shadow:0 4px 0 #7C755E, inset 0 1px 0 rgba(255,255,255,.7);
-  transition:transform .05s, box-shadow .05s;
+/* progress */
+.bar{display:flex;align-items:center;gap:10px;margin-top:13px}
+.bar time{font-family:var(--lcdf);font-size:16px;color:#5E5238;min-width:38px}
+.bar time:last-child{text-align:right}
+.track{
+  flex:1;height:6px;border-radius:3px;background:rgba(60,50,30,.28);
+  overflow:hidden;box-shadow:inset 0 1px 2px rgba(0,0,0,.35);
 }
-.tkey:active,.tkey.down{transform:translateY(4px);box-shadow:0 0 0 #7C755E, inset 0 2px 5px rgba(0,0,0,.35)}
-.tkey svg{width:15px;height:15px;fill:#2E2A1E}
-.tkey em{font-family:var(--mono);font-style:normal;font-size:7px;letter-spacing:.14em;color:#4A4433}
-.tkey.power{flex:0 0 74px;background:linear-gradient(to bottom,#D8C6A0,#A08F6C)}
-.tkey.eject{flex:0 0 64px}
-
+.track i{display:block;height:100%;width:0;background:var(--red);transition:width .4s linear}
 .status{
-  margin-top:9px;font-family:var(--mono);font-size:9px;letter-spacing:.1em;
-  color:#4A4433;text-align:center;min-height:12px;
+  margin-top:9px;font-family:var(--mono);font-size:9px;letter-spacing:.16em;
+  color:rgba(94,82,56,.85);text-align:center;min-height:11px;
 }
 
-/* powered off */
-.deckunit.off .door{filter:brightness(.16) saturate(.2)}
-.deckunit.off .vu .needle{transform:rotate(-42deg) !important}
-.deckunit.off .tapecount b{color:#4A463A}
-
-/* ============ right column ============ */
-.calendar{background:var(--paper);text-align:center}
-.calendar .m{background:var(--red);color:#F5E4B8;font-family:var(--dev);font-weight:600;font-size:15px;padding:3px}
-.calendar .y{font-family:var(--dev);font-weight:800;font-size:38px;color:var(--maroon);line-height:1.05;padding-top:6px}
-.calendar .bs{font-family:var(--dev);font-size:12px;color:#6B5F45;padding-bottom:7px}
-.calendar .days{display:grid;grid-template-columns:repeat(7,1fr);gap:1px;padding:0 6px 8px}
-.calendar .days i{font-style:normal;font-family:var(--dev);font-size:10px;color:#5D5340;padding:1px 0}
-.calendar .days i.s{color:var(--red)}
-.calendar .days i.on{background:var(--red);color:var(--paper)}
-.counter{margin-top:9px;text-align:center}
-.counter p{font-family:var(--mono);font-size:10px;color:var(--maroon);margin-bottom:4px}
-.digits{display:inline-flex;gap:2px;background:var(--ink);padding:3px;border:3px inset #6E6650}
-.digits b{font-family:var(--lcdf);font-size:20px;color:#F2C21E;background:#2A2317;padding:0 3px;min-width:16px;text-align:center}
-.viewbest{margin-top:9px;font-family:var(--mono);font-size:9px;text-align:center;color:var(--maroon);line-height:1.6}
-
-/* ============ footer ============ */
-.foot{padding:12px;text-align:center;background:var(--ink);border-top:4px ridge var(--brass)}
-.foot .ring{font-family:var(--mono);font-size:11px;color:var(--brass);margin-bottom:8px}
-.foot .ring a{color:#F2C21E}
-.foot .gb{font-family:'Comic Sans MS','Comic Sans',cursive;font-size:13px;color:#F2E23A;margin-bottom:8px}
-.foot .small{font-family:var(--mono);font-size:9px;color:#7E8D80;line-height:1.8}
-.foot .small a{color:#8FB8E8}
-
-/* ============ enter splash ============ */
-.enter{position:fixed;inset:0;z-index:200;background:#050706;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .5s}
-.enter.off{opacity:0;pointer-events:none}
-.enter .line{width:0;height:3px;background:#DFF7D8;box-shadow:0 0 26px 7px rgba(223,247,216,.85);transition:width .45s ease}
-.enter .body{opacity:0;transition:opacity .4s .3s;text-align:center;padding:0 20px}
-.enter.ready .body{opacity:1}
-.enter.ready .line{width:min(560px,86%)}
-.enter h2{font-family:var(--dev);font-weight:800;font-size:clamp(22px,5vw,38px);color:var(--brass);text-shadow:3px 3px 0 var(--maroon);margin:26px 0 6px}
-.enter .hint{font-family:var(--mono);font-size:11px;color:#5E7A6C;letter-spacing:.24em;margin-bottom:26px}
-.enter button{font-family:var(--serif);font-weight:bold;font-size:20px;background:linear-gradient(to bottom,#E6DEC4,#A9A188);color:var(--maroon);border:6px outset #F0E9D0;padding:9px 34px;letter-spacing:.1em}
-.enter button:active{border-style:inset}
-.enter .spk{font-family:var(--mono);font-size:11px;color:#F2E23A;margin-top:20px;animation:blink 1.2s steps(2) infinite}
-
-@media(max-width:860px){
-  body{padding:6px}
-  .crt{border-width:9px;border-radius:14px;padding:8px}
-  .grid{grid-template-columns:1fr;gap:8px;padding:8px}
-  .deckwrap{order:-1}
-  .tkey em{display:none}
-  .transport{gap:4px}
-  .tkey.power{flex:0 0 54px}
-  .tkey.eject{flex:0 0 48px}
+/* ============ enter gate ============ */
+.gate{
+  position:fixed;inset:0;z-index:50;background:#080705;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  transition:opacity .8s ease;text-align:center;padding:0 22px;
 }
-@media(prefers-reduced-motion:reduce){
-  *{animation:none !important}
-  .enter .line{transition:none;width:min(560px,86%)}
+.gate.off{opacity:0;pointer-events:none}
+.gate h2{
+  font-family:var(--dev);font-weight:900;font-size:clamp(34px,8vw,96px);line-height:.95;
+  color:var(--paper);text-shadow:4px 4px 0 var(--maroon), 0 0 60px rgba(224,167,58,.25);
 }
+.gate p{font-family:var(--dev);font-size:clamp(13px,2vw,19px);color:var(--brass);margin-top:18px}
+.gate button{
+  margin-top:38px;font-family:var(--mono);font-weight:bold;font-size:14px;letter-spacing:.3em;
+  background:var(--brass);color:var(--maroon);
+  padding:15px 44px;border-radius:40px;border:3px solid var(--maroon);
+  box-shadow:0 6px 0 rgba(94,30,23,.7);
+}
+.gate button:active{transform:translateY(6px);box-shadow:0 0 0 rgba(94,30,23,.7)}
+.gate small{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.3em;color:rgba(239,228,198,.45);margin-top:22px;animation:blink 1.6s steps(2) infinite}
+@keyframes blink{50%{opacity:.35}}
+
+@media(max-width:620px){
+  .stage{padding:62px 13px 18px}
+  .row{flex-wrap:wrap;gap:11px}
+  .meta{order:3;width:100%;text-align:center}
+  .tape{width:78px;height:52px}
+  .tape .win{top:22px}
+  .spool{width:19px;height:19px}
+  .keys{margin-left:auto}
+  .kbtn{width:40px;height:40px}
+  .kbtn.main{width:52px;height:52px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none !important}}
 </style>
 </head>
 <body>
 
-<div class="enter" id="enter">
-  <div class="line"></div>
-  <div class="body">
-    <h2>नयाँ स्टाइल हेयर कटिङ सैलुन</h2>
-    <div class="hint">NAYA STYLE HAIR CUTTING SALOON</div>
-    <button id="enterBtn">ENTER →</button>
-    <div class="spk">◄◄ TURN YOUR SPEAKERS ON ►►</div>
-  </div>
+<div class="scene">
+  <div id="player"></div>
+  <div id="scenepic"></div>
+</div>
+<div class="grain"></div>
+
+<div class="topbar">
+  <div class="clock"><i></i><span id="clock">—</span></div>
+  <a class="credit" href="#" id="credit">NEW ROAD, KATHMANDU</a>
 </div>
 
-<div class="crt">
-<div class="screen">
-<div class="page">
+<div class="stage">
 
-  <div class="banner">
-    <div class="wordart">नयाँ स्टाइल हेयर कटिङ सैलुन<span class="newbadge">NEW!</span></div>
-    <div class="wordart-sub">NAYA STYLE HAIR CUTTING SALOON &nbsp;·&nbsp; NEW ROAD, KATHMANDU</div>
+  <div class="hero">
+    <h1>नयाँ स्टाइल<br>सैलुन</h1>
+    <p>दाइ, कपाल काट्न आउनु भएको? पालो पर्खनुहोस्।</p>
+    <small>SONGS THAT PLAYED IN EVERY NEIGHBOURHOOD BARBERSHOP</small>
   </div>
 
-  <div class="marquee">
-    <p>★★★ सबै ग्राहकहरूलाई हार्दिक स्वागत छ ★★★ आजै आउनुहोस्, पालो कुर्नु पर्दैन ★★★ कटिङ मात्र रु. २० ★★★ बिहान ७ बजे देखि बेलुका ८ बजे सम्म ★★★ WELCOME TO OUR HOMEPAGE ★★★</p>
-  </div>
+  <div class="card" id="card">
+    <div class="head">NAYA STYLE <b>·</b> STEREO CASSETTE</div>
 
-  <div class="grid">
+    <div class="row">
+      <div class="tape" id="tape">
+        <div class="art" id="art"></div>
+        <div class="strip" id="strip">SIDE A</div>
+        <div class="win">
+          <div class="spool"></div>
+          <div class="spool"></div>
+        </div>
+      </div>
 
-    <div class="cell">
-      <h3>दररेट</h3>
-      <table class="rates">
-        <tr><td>कटिङ</td><td>रु. २०</td></tr>
-        <tr><td>सेभिङ</td><td>रु. १०</td></tr>
-        <tr><td>हेड मसाज</td><td>रु. ३०</td></tr>
-        <tr><td>कपाल रङ</td><td>रु. ५०</td></tr>
-        <tr><td>बच्चाको कटिङ</td><td>रु. १५</td></tr>
-        <tr><td>दाह्री सेटिङ</td><td>रु. २५</td></tr>
-      </table>
-      <div class="construction">
-        <div class="bars"></div>
-        THIS PAGE IS UNDER<br>CONSTRUCTION!!<br>PLEASE VISIT AGAIN
+      <div class="meta">
+        <div class="t" id="title">···</div>
+        <div class="a" id="artist">प्लेलिस्ट लोड हुँदैछ</div>
+      </div>
+
+      <div class="keys">
+        <button class="kbtn" id="prev" aria-label="Previous">
+          <svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+        <button class="kbtn main" id="play" aria-label="Play or pause">
+          <svg id="pIcon" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></button>
+        <button class="kbtn" id="next" aria-label="Next">
+          <svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5l11 7-11 7z"/></svg></button>
       </div>
     </div>
 
-    <!-- ============ CASSETTE DECK ============ -->
-    <div class="deckwrap">
-      <div class="deckunit" id="unit">
-
-        <div class="brandplate">
-          <span class="bname">NAYA STYLE · STEREO CASSETTE DECK</span>
-          <span class="lamps">
-            <i class="lamp" id="lampPwr"></i>
-            <i class="lamp green" id="lampPlay"></i>
-          </span>
-        </div>
-
-        <div class="door" id="door">
-          <div id="player" aria-label="Music player"></div>
-          <div class="cassette" id="cassette">
-            <i class="scr a"></i><i class="scr b"></i><i class="scr c"></i><i class="scr d"></i>
-            <div class="jcard">
-              <div class="side" id="side">SIDE A</div>
-              <div class="t" id="title">···</div>
-              <div class="a" id="artist"></div>
-            </div>
-            <div class="window">
-              <div class="ribbon"></div>
-              <div class="spool left"></div>
-              <div class="spool right"></div>
-            </div>
-          </div>
-          <div class="shield"></div>
-        </div>
-
-        <div class="gauges">
-          <div class="vu">
-            <div class="scale">L &nbsp; -20 &nbsp; -10 &nbsp; -5 &nbsp; 0 &nbsp; +3</div>
-            <div class="needle" id="vuL"></div><div class="pin"></div>
-          </div>
-          <div class="counter-box">
-            <small>TAPE COUNTER</small>
-            <div class="tapecount" id="tapecount"><b>0</b><b>0</b><b>0</b></div>
-          </div>
-          <div class="vu">
-            <div class="scale">R &nbsp; -20 &nbsp; -10 &nbsp; -5 &nbsp; 0 &nbsp; +3</div>
-            <div class="needle" id="vuR"></div><div class="pin"></div>
-          </div>
-        </div>
-
-        <div class="transport">
-          <button class="tkey power" id="power" aria-label="Power">
-            <svg viewBox="0 0 24 24"><path d="M11 3h2v10h-2z"/><path d="M17.8 5.5A8 8 0 1 1 6.2 5.5l1.4 1.4a6 6 0 1 0 8.8 0z"/></svg>
-            <em>POWER</em>
-          </button>
-          <button class="tkey" id="prev" aria-label="Rewind">
-            <svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg><em>REW</em>
-          </button>
-          <button class="tkey" id="play" aria-label="Play or pause">
-            <svg id="pIcon" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg><em>PLAY</em>
-          </button>
-          <button class="tkey" id="next" aria-label="Fast forward">
-            <svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5l11 7-11 7z"/></svg><em>F.FWD</em>
-          </button>
-          <button class="tkey eject" id="eject" aria-label="Eject and change tape">
-            <svg viewBox="0 0 24 24"><path d="M12 4l8 9H4zM4 16h16v3H4z"/></svg><em>EJECT</em>
-          </button>
-        </div>
-
-        <div class="status" id="status">■ STOPPED</div>
-      </div>
+    <div class="bar">
+      <time id="cur">0:00</time>
+      <div class="track"><i id="fill"></i></div>
+      <time id="dur">0:00</time>
     </div>
-
-    <div class="cell">
-      <h3>पात्रो</h3>
-      <div class="calendar">
-        <div class="m">असार</div>
-        <div class="y">२०५५</div>
-        <div class="bs">विक्रम संवत्</div>
-        <div class="days">
-          <i class="s">आ</i><i>सो</i><i>मं</i><i>बु</i><i>बि</i><i>शु</i><i>श</i>
-          <i class="s">१</i><i>२</i><i>३</i><i>४</i><i>५</i><i>६</i><i>७</i>
-          <i class="s">८</i><i>९</i><i>१०</i><i>११</i><i>१२</i><i>१३</i><i>१४</i>
-          <i class="s">१५</i><i>१६</i><i class="on">१७</i><i>१८</i><i>१९</i><i>२०</i><i>२१</i>
-          <i class="s">२२</i><i>२३</i><i>२४</i><i>२५</i><i>२६</i><i>२७</i><i>२८</i>
-          <i class="s">२९</i><i>३०</i><i>३१</i><i>३२</i><i></i><i></i><i></i>
-        </div>
-      </div>
-      <div class="counter">
-        <p>YOU ARE VISITOR NO.</p>
-        <div class="digits" id="hits"></div>
-      </div>
-      <div class="viewbest">
-        BEST VIEWED IN 800x600<br>NETSCAPE NAVIGATOR 4.0<br>—<br>SOUND ON FOR FULL EFFECT
-      </div>
-    </div>
-
-  </div>
-
-  <div class="foot">
-    <div class="ring">◄ <a href="#">PREV</a> · 90s NEPAL WEB RING · <a href="#">NEXT</a> ►</div>
-    <div class="gb">✎ Sign my guestbook!</div>
-    <div class="small">
-      Last updated: १७ असार २०५५ &nbsp;|&nbsp; <a href="mailto:naya_style_saloon@hotmail.com">naya_style_saloon@hotmail.com</a><br>
-      कुनै एप छैन। कुनै खाता छैन। · No app, no account. Songs stream from their rights holders' official channels.
-    </div>
+    <div class="status" id="status">■ READY</div>
   </div>
 
 </div>
+
+<div class="gate" id="gate">
+  <h2>नयाँ स्टाइल<br>सैलुन</h2>
+  <p>काट्नु छ? बस्नुहोस्।</p>
+  <button id="enterBtn">ENTER</button>
+  <small>◄◄ TURN YOUR SPEAKERS ON ►►</small>
 </div>
-</div>
-<div class="chin"><b>NAYA STYLE 14"</b><span class="led"></span></div>
 
 <script>
 /* ==========================================================
-   NAYA STYLE SALOON — cassette deck edition
+   NAYA STYLE SALOON — full-bleed edition
    Add songs to your YouTube playlist. Nothing here changes.
    ========================================================== */
 
@@ -480,19 +304,34 @@ const PLAYLIST_ID = 'PLQXkZgPYLx6Y';
 
 const SHUFFLE = false;
 
-/* OPTIONAL — proper names instead of YouTube's.
-   Key is the video ID (the part after v= in the URL). */
+/* OPTIONAL — a painted backdrop. Paste an image URL and it takes over
+   from the blurred video. Leave empty to use the video itself. */
+const SCENE_IMAGE = '';
+
+/* OPTIONAL — proper names instead of YouTube's. Key is the video ID. */
 const TITLES = {
   // 'OoDbF9E9ZbA': { t:'माथि माथि सैलुङ्गेमा', a:'कुन्ती मोक्तान' },
 };
 
-let player=null, ready=false, powered=true, lastId='', ticker=null, vuTimer=null, count=0;
+let player=null, ready=false, lastId='', ticker=null;
 const $ = s => document.querySelector(s);
+const fmt = s => Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
 
-(function(){
-  const n = String(Math.floor(4000+Math.random()*900)).padStart(6,'0');
-  $('#hits').innerHTML = n.split('').map(d=>`<b>${d}</b>`).join('');
-})();
+if(SCENE_IMAGE){
+  const p = $('#scenepic');
+  p.style.backgroundImage = `url("${SCENE_IMAGE}")`;
+  p.style.opacity = '.9';
+}
+
+/* live clock, top left */
+function tickClock(){
+  const d = new Date();
+  let h = d.getHours(), m = String(d.getMinutes()).padStart(2,'0');
+  const ap = h >= 12 ? 'pm' : 'am';
+  h = h % 12 || 12;
+  $('#clock').textContent = `${h}:${m} ${ap}`;
+}
+tickClock(); setInterval(tickClock, 20000);
 
 function clean(s){
   if(!s) return '';
@@ -501,12 +340,12 @@ function clean(s){
           .replace(/\s*[-–—]\s*(official|full|lyrical).*$/i,'')
           .replace(/\s{2,}/g,' ').trim();
 }
-const isDev = s => /[\u0900-\u097F]/.test(s || '');
 
 /* ---------- YouTube ---------- */
 function onYouTubeIframeAPIReady(){
   if(!PLAYLIST_ID){
     $('#title').textContent = 'प्लेलिस्ट आईडी छैन';
+    $('#artist').textContent = '';
     $('#status').textContent = 'NO PLAYLIST ID SET — see the top of the script in index.html';
     return;
   }
@@ -523,20 +362,14 @@ function onReady(){
   ready = true;
   player.setLoop(true);
   if(SHUFFLE) player.setShuffle(true);
-  $('#lampPwr').classList.add('on');
-  $('#status').textContent = '■ READY — PRESS PLAY';
+  $('#status').textContent = '■ PRESS PLAY';
+  $('#artist').textContent = '';
 }
 function onState(e){
   const s = e.data;
-  if(s === YT.PlayerState.PLAYING){
-    setPlaying(true);
-    $('#status').textContent = '▶ PLAYING';
-  } else if(s === YT.PlayerState.PAUSED){
-    setPlaying(false);
-    $('#status').textContent = '❚❚ PAUSED';
-  } else if(s === YT.PlayerState.BUFFERING){
-    $('#status').textContent = '·· LOADING TAPE';
-  }
+  if(s === YT.PlayerState.PLAYING){ setPlaying(true);  $('#status').textContent = '▶ PLAYING'; }
+  if(s === YT.PlayerState.PAUSED){  setPlaying(false); $('#status').textContent = '❚❚ PAUSED'; }
+  if(s === YT.PlayerState.BUFFERING){ $('#status').textContent = '·· LOADING'; }
   if(s === YT.PlayerState.PLAYING || s === YT.PlayerState.BUFFERING) showTrack();
 }
 function onErr(){
@@ -544,105 +377,66 @@ function onErr(){
   setTimeout(() => { player.nextVideo(); player.playVideo(); }, 800);
 }
 
-/* ---------- spools, lamps, meters ---------- */
 function setPlaying(on){
-  $('#door').classList.toggle('playing', on);
-  $('#lampPlay').classList.toggle('on', on);
+  $('#card').classList.toggle('playing', on);
   $('#play').classList.toggle('down', on);
   $('#pIcon').innerHTML = on
     ? '<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>'
     : '<path d="M7 4l13 8-13 8z"/>';
-  clearInterval(vuTimer); clearInterval(ticker);
-  if(on){
-    vuTimer = setInterval(swingNeedles, 170);
-    ticker  = setInterval(updateCounter, 900);
-  } else {
-    $('#vuL').style.transform = 'rotate(-38deg)';
-    $('#vuR').style.transform = 'rotate(-38deg)';
-  }
+  clearInterval(ticker);
+  if(on) ticker = setInterval(progress, 500);
 }
-function swingNeedles(){
-  const a = -34 + Math.random()*54;
-  const b = -34 + Math.random()*54;
-  $('#vuL').style.transform = `rotate(${a}deg)`;
-  $('#vuR').style.transform = `rotate(${b}deg)`;
-}
-function updateCounter(){
-  if(!player || !player.getCurrentTime) return;
-  count = Math.floor(player.getCurrentTime() * 1.6) % 1000;
-  $('#tapecount').innerHTML = String(count).padStart(3,'0').split('').map(d=>`<b>${d}</b>`).join('');
+function progress(){
+  if(!player.getDuration) return;
+  const c = player.getCurrentTime() || 0, d = player.getDuration() || 0;
+  if(!d) return;
+  $('#fill').style.width = (c/d*100)+'%';
+  $('#cur').textContent = fmt(c);
+  $('#dur').textContent = fmt(d);
 }
 
 /* ---------- tape change ---------- */
 function showTrack(){
   const d = player.getVideoData ? player.getVideoData() : null;
-  if(!d || !d.video_id) return;
-  const id = d.video_id;
-  if(id === lastId) return;          /* same tape, nothing to swap */
+  if(!d || !d.video_id || d.video_id === lastId) return;
   const first = lastId === '';
-  lastId = id;
+  lastId = d.video_id;
 
-  const nm = TITLES[id] || { t: clean(d.title), a: (d.author||'').replace(/\s*-\s*Topic$/,'') };
+  const nm = TITLES[d.video_id] || { t: clean(d.title), a: (d.author||'').replace(/\s*-\s*Topic$/,'') };
   const i = player.getPlaylistIndex();
   const total = (player.getPlaylist() || []).length || 2;
 
   const write = () => {
-    const card = $('#cassette').querySelector('.jcard');
-    card.setAttribute('lang', isDev(nm.t) ? 'ne' : 'en');
     $('#title').textContent  = nm.t || '···';
     $('#artist').textContent = nm.a || '';
-    $('#side').textContent   = `SIDE ${i < Math.ceil(total/2) ? 'A' : 'B'} · TRACK ${String(i+1).padStart(2,'0')}`;
+    $('#strip').textContent  = `SIDE ${i < Math.ceil(total/2) ? 'A' : 'B'} · ${String(i+1).padStart(2,'0')}`;
+    $('#art').style.backgroundImage = `url("https://img.youtube.com/vi/${d.video_id}/hqdefault.jpg")`;
   };
 
   if(first){ write(); return; }
-  swapTape(write);
-}
 
-function swapTape(write){
-  const c = $('#cassette');
+  const t = $('#tape');
   $('#status').textContent = '⏏ CHANGING TAPE';
-  c.classList.add('out');                       /* old tape drops out */
+  t.classList.add('out');
   setTimeout(() => {
     write();
-    c.classList.remove('out');
-    c.classList.add('in');                      /* new one waits above */
-    requestAnimationFrame(() => {
-      c.classList.remove('in');                 /* and slides down in */
-    });
-  }, 380);
+    t.classList.remove('out');
+    t.classList.add('in');
+    requestAnimationFrame(() => t.classList.remove('in'));
+  }, 320);
 }
 
-/* ---------- buttons ---------- */
+/* ---------- controls ---------- */
 $('#play').addEventListener('click', () => {
-  if(!ready || !powered) return;
+  if(!ready) return;
   player.getPlayerState() === YT.PlayerState.PLAYING ? player.pauseVideo() : player.playVideo();
 });
-$('#next').addEventListener('click', () => {
-  if(!ready || !powered) return;
-  player.nextVideo(); player.playVideo();
-});
+$('#next').addEventListener('click', () => { if(ready){ player.nextVideo(); player.playVideo(); } });
 $('#prev').addEventListener('click', () => {
-  if(!ready || !powered) return;
+  if(!ready) return;
   if(player.getCurrentTime() > 3) player.seekTo(0);
   else { player.previousVideo(); player.playVideo(); }
 });
-$('#eject').addEventListener('click', () => {
-  if(!ready || !powered) return;
-  player.nextVideo(); player.playVideo();
-});
-$('#power').addEventListener('click', () => {
-  powered = !powered;
-  $('#unit').classList.toggle('off', !powered);
-  $('#lampPwr').classList.toggle('on', powered);
-  if(!powered){
-    if(ready) player.pauseVideo();
-    setPlaying(false);
-    $('#status').textContent = '○ POWER OFF';
-  } else {
-    $('#status').textContent = '■ READY — PRESS PLAY';
-  }
-});
-
 document.addEventListener('keydown', e => {
   if(e.target.closest('button')) return;
   if(e.code === 'Space'){ e.preventDefault(); $('#play').click(); }
@@ -650,14 +444,12 @@ document.addEventListener('keydown', e => {
   if(e.code === 'ArrowLeft')  $('#prev').click();
 });
 
-/* ---------- power-on ---------- */
-setTimeout(() => $('#enter').classList.add('ready'), 260);
 $('#enterBtn').addEventListener('click', () => {
-  $('#enter').classList.add('off');
+  $('#gate').classList.add('off');
   setTimeout(() => {
-    $('#enter').style.display = 'none';
+    $('#gate').style.display = 'none';
     if(ready) player.playVideo();
-  }, 520);
+  }, 820);
 });
 </script>
 <script src="https://www.youtube.com/iframe_api"></script>
