@@ -6,12 +6,10 @@
 <title>*** NAYA STYLE HAIR CUTTING SALOON - Official Homepage ***</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Martel:wght@400;600;800&family=VT323&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Martel:wght@400;600;800&family=VT323&display=swap" rel="stylesheet">
 <style>
 :root{
-  /* 1998 desi web palette: enamel teal, aged cream, signboard red, brass */
   --tile:#1C463E;
-  --tile-2:#173931;
   --paper:#E9DCBC;
   --paper-2:#D6C79F;
   --red:#A62B20;
@@ -23,56 +21,44 @@
   --link:#0000EE;
   --visited:#551A8B;
 
+  /* cassette deck */
+  --case:#D9CFB2;
+  --case-hi:#F0E8D0;
+  --case-lo:#A79E82;
+  --slate:#2B2A26;
+  --chrome:#B8B4A6;
+
   --dev:'Martel',serif;
   --serif:'Times New Roman',Times,serif;
   --lcdf:'VT323',monospace;
   --mono:'Courier New',Courier,monospace;
+  --hand:'Caveat',cursive;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-body{
-  background:#080A09;
-  font-family:var(--serif);
-  color:var(--ink);
-  font-size:15px;
-  padding:14px;
-}
-a{color:var(--link)}
-a:visited{color:var(--visited)}
-button{font-family:inherit;cursor:pointer;color:inherit}
+body{background:#080A09;font-family:var(--serif);color:var(--ink);font-size:15px;padding:14px}
+a{color:var(--link)} a:visited{color:var(--visited)}
+button{font-family:inherit;cursor:pointer;color:inherit;border:none;background:none}
 :focus-visible{outline:2px dotted var(--brass);outline-offset:2px}
-img,svg{display:block}
 
-/* ============ THE CRT ============ */
+/* ============ CRT ============ */
 .crt{
   position:relative;max-width:1000px;margin:0 auto;
-  border:16px solid #C6BFA8;
-  border-radius:22px;
-  background:#0E1512;
-  box-shadow:
-    inset 0 0 0 4px #6F6A58,
-    0 0 0 3px #4A4639,
-    0 26px 70px rgba(0,0,0,.9);
-  padding:14px;
-  overflow:hidden;
+  border:16px solid #C6BFA8;border-radius:22px;background:#0E1512;
+  box-shadow:inset 0 0 0 4px #6F6A58, 0 0 0 3px #4A4639, 0 26px 70px rgba(0,0,0,.9);
+  padding:14px;overflow:hidden;
 }
-.screen{
-  position:relative;overflow:hidden;border-radius:9px;background:var(--tile);
-  min-height:400px;
-}
-/* scanlines + phosphor tint + glare — the layer that sells the whole thing */
+.screen{position:relative;overflow:hidden;border-radius:9px;background:var(--tile);min-height:400px}
 .screen::after{
   content:'';position:absolute;inset:0;z-index:60;pointer-events:none;
   background:
-    linear-gradient(rgba(18,30,26,0) 50%, rgba(0,0,0,.28) 50%),
+    linear-gradient(rgba(18,30,26,0) 50%, rgba(0,0,0,.26) 50%),
     linear-gradient(90deg, rgba(255,0,0,.05), rgba(0,255,0,.02), rgba(0,0,255,.05)),
-    radial-gradient(130% 100% at 50% 0%, rgba(255,255,255,.09) 0%, transparent 42%),
-    radial-gradient(140% 120% at 50% 50%, transparent 52%, rgba(0,0,0,.55) 100%);
+    radial-gradient(130% 100% at 50% 0%, rgba(255,255,255,.08) 0%, transparent 42%),
+    radial-gradient(140% 120% at 50% 50%, transparent 54%, rgba(0,0,0,.5) 100%);
   background-size:100% 3px, 4px 100%, 100% 100%, 100% 100%;
   animation:flick 5.5s steps(60) infinite;
 }
 @keyframes flick{0%,97%{opacity:.85}98%{opacity:.6}99%{opacity:.95}100%{opacity:.8}}
-
-/* monitor chin */
 .chin{
   max-width:1000px;margin:0 auto;height:36px;
   background:linear-gradient(to bottom,#C6BFA8,#9A947E);
@@ -82,244 +68,236 @@ img,svg{display:block}
 .chin b{font-family:var(--mono);font-size:10px;letter-spacing:.28em;color:#4A4639}
 .led{width:9px;height:9px;border-radius:50%;background:#6ADB4A;box-shadow:0 0 9px #6ADB4A}
 
-/* ============ tiled wallpaper ============ */
 .page{
-  position:relative;z-index:2;padding:0 0 4px;
-  background-color:var(--tile);
+  position:relative;z-index:2;padding-bottom:4px;background-color:var(--tile);
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Crect width='48' height='48' fill='%231C463E'/%3E%3Cpath d='M0 0h24v24H0z' fill='%23173931'/%3E%3Cpath d='M24 24h24v24H24z' fill='%23173931'/%3E%3Ccircle cx='12' cy='12' r='2' fill='%23D19A2E' opacity='.28'/%3E%3Ccircle cx='36' cy='36' r='2' fill='%23D19A2E' opacity='.28'/%3E%3C/svg%3E");
 }
 
-/* ============ header banner ============ */
-.banner{
-  background:linear-gradient(to bottom,var(--red) 0%, #7E1E16 100%);
-  border-bottom:5px ridge var(--brass);
-  padding:16px 10px 12px;text-align:center;
-}
+/* ============ banner ============ */
+.banner{background:linear-gradient(to bottom,var(--red),#7E1E16);border-bottom:5px ridge var(--brass);padding:16px 10px 12px;text-align:center}
 .wordart{
-  font-family:var(--dev);font-weight:800;
-  font-size:clamp(22px,4.6vw,42px);line-height:1.05;
-  color:var(--brass);
-  text-shadow:
-    2px 0 0 #7E1E16, 3px 3px 0 var(--maroon), 5px 5px 0 rgba(0,0,0,.55),
-    -1px 0 0 rgba(255,90,60,.5);
+  font-family:var(--dev);font-weight:800;font-size:clamp(22px,4.6vw,42px);line-height:1.05;color:var(--brass);
+  text-shadow:2px 0 0 #7E1E16, 3px 3px 0 var(--maroon), 5px 5px 0 rgba(0,0,0,.55), -1px 0 0 rgba(255,90,60,.5);
   transform:rotate(-1.2deg);
-  letter-spacing:.5px;
 }
-.wordart-sub{
-  font-family:var(--serif);font-weight:bold;font-size:clamp(10px,1.8vw,14px);
-  letter-spacing:.36em;color:#F0D9A8;margin-top:9px;
-  text-shadow:1px 1px 0 var(--maroon);
-}
-.newbadge{
-  display:inline-block;font-family:var(--mono);font-weight:bold;font-size:10px;
-  background:#F2E23A;color:#8E1109;padding:2px 6px;border:2px outset #F7F0A0;
-  margin-left:8px;vertical-align:super;animation:blink 1s steps(2) infinite;
-}
+.wordart-sub{font-family:var(--serif);font-weight:bold;font-size:clamp(10px,1.8vw,14px);letter-spacing:.36em;color:#F0D9A8;margin-top:9px;text-shadow:1px 1px 0 var(--maroon)}
+.newbadge{display:inline-block;font-family:var(--mono);font-weight:bold;font-size:10px;background:#F2E23A;color:#8E1109;padding:2px 6px;border:2px outset #F7F0A0;margin-left:8px;vertical-align:super;animation:blink 1s steps(2) infinite}
 @keyframes blink{50%{opacity:0}}
-
-/* marquee */
-.marquee{
-  background:var(--ink);border-top:2px solid var(--brass);border-bottom:2px solid var(--brass);
-  overflow:hidden;white-space:nowrap;padding:5px 0;
-}
-.marquee p{
-  display:inline-block;padding-left:100%;
-  font-family:var(--dev);font-size:16px;color:var(--brass);
-  animation:slide 22s linear infinite;
-}
+.marquee{background:var(--ink);border-top:2px solid var(--brass);border-bottom:2px solid var(--brass);overflow:hidden;white-space:nowrap;padding:5px 0}
+.marquee p{display:inline-block;padding-left:100%;font-family:var(--dev);font-size:16px;color:var(--brass);animation:slide 22s linear infinite}
 @keyframes slide{to{transform:translateX(-100%)}}
 
-/* ============ table-style layout ============ */
-.grid{
-  display:grid;grid-template-columns:200px minmax(0,1fr) 190px;
-  gap:9px;padding:11px;align-items:start;
-}
-.cell{
-  background:var(--paper);
-  border:4px outset var(--paper-2);
-  padding:9px;
-}
-.cell h3{
-  font-family:var(--dev);font-weight:800;font-size:17px;text-align:center;
-  background:var(--maroon);color:var(--brass);padding:4px;margin:-9px -9px 9px;
-  border-bottom:3px ridge var(--brass);letter-spacing:.4px;
-}
-
-/* price list */
+/* ============ layout ============ */
+.grid{display:grid;grid-template-columns:190px minmax(0,1fr) 180px;gap:9px;padding:11px;align-items:start}
+.cell{background:var(--paper);border:4px outset var(--paper-2);padding:9px}
+.cell h3{font-family:var(--dev);font-weight:800;font-size:17px;text-align:center;background:var(--maroon);color:var(--brass);padding:4px;margin:-9px -9px 9px;border-bottom:3px ridge var(--brass)}
 .rates{width:100%;border-collapse:collapse;font-family:var(--dev)}
 .rates td{padding:4px 5px;font-size:15px;border-bottom:1px dotted #8E8264}
 .rates td:last-child{text-align:right;font-weight:600;color:var(--maroon);white-space:nowrap}
 .rates tr:nth-child(odd){background:rgba(210,190,140,.35)}
+.construction{margin-top:11px;text-align:center;font-family:var(--mono);font-size:10px;color:var(--maroon);line-height:1.5}
+.bars{height:14px;margin-bottom:6px;background:repeating-linear-gradient(45deg,#F2C21E 0 9px,#231C10 9px 18px);border:1px solid #231C10}
 
-.construction{
-  margin-top:11px;text-align:center;font-family:var(--mono);font-size:10px;
-  color:var(--maroon);line-height:1.5;
+/* ============================================================
+   THE CASSETTE DECK
+   ============================================================ */
+.deckunit{
+  position:relative;padding:14px 14px 16px;
+  background:linear-gradient(160deg,var(--case-hi) 0%, var(--case) 34%, var(--case-lo) 100%);
+  border:5px outset var(--case-hi);
+  box-shadow:0 14px 34px rgba(0,0,0,.5), inset 0 2px 0 rgba(255,255,255,.55);
 }
-.bars{
-  height:14px;margin-bottom:6px;
-  background:repeating-linear-gradient(45deg,#F2C21E 0 9px,#231C10 9px 18px);
-  border:1px solid #231C10;
+/* corner screws */
+.deckunit::before,.deckunit::after{
+  content:'';position:absolute;width:9px;height:9px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%, #EFE8D2, #7C755E);
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.35);
 }
+.deckunit::before{top:6px;left:6px}
+.deckunit::after{top:6px;right:6px}
 
-/* ============ CENTRE: the mirror / player ============ */
-.stage{
-  background:var(--paper);border:4px outset var(--paper-2);padding:9px;
+.brandplate{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  margin-bottom:11px;padding:0 6px;
 }
-.nowbar{
-  background:var(--ink);color:var(--lcd);font-family:var(--lcdf);
-  font-size:19px;text-align:center;padding:3px;letter-spacing:.14em;
-  border:2px inset #4C5A44;
+.brandplate .bname{
+  font-family:var(--mono);font-weight:bold;font-size:11px;letter-spacing:.2em;color:#4A4433;
 }
-.nowbar span{animation:blink 1.1s steps(2) infinite}
+.brandplate .lamps{display:flex;align-items:center;gap:7px}
+.lamp{width:8px;height:8px;border-radius:50%;background:#6B6553;box-shadow:inset 0 1px 2px rgba(0,0,0,.5)}
+.lamp.on{background:#E23B2B;box-shadow:0 0 9px #E23B2B}
+.lamp.green.on{background:#5CDB4A;box-shadow:0 0 9px #5CDB4A}
 
-.mirror{
-  margin-top:9px;position:relative;
-  border:12px ridge #8A6428;
-  background:#0C1412;
-  box-shadow:inset 0 0 0 3px #3A2A12;
+/* ---- the door: video behind, cassette in front ---- */
+.door{
+  position:relative;width:100%;aspect-ratio:16/10.4;overflow:hidden;
+  background:#0B0E0C;
+  border:7px inset #6E684F;
+  box-shadow:inset 0 0 34px rgba(0,0,0,.95);
 }
-.glass{
-  position:relative;width:100%;aspect-ratio:4/3;overflow:hidden;
-  background:radial-gradient(85% 70% at 50% 34%, #29332C 0%, #131C18 58%, #080D0B 100%);
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
-  text-align:center;padding:24px 16px;
+#player{
+  position:absolute;top:50%;left:50%;width:100%;height:100%;border:0;
+  transform:translate(-50%,-50%) scale(1.28);z-index:1;pointer-events:none;
+  filter:sepia(.3) saturate(.85) contrast(1.05) brightness(.8);
 }
-/* faded-photo colour cast + heavy grain: this is what kills the "modern" feel */
-.glass::before{
-  content:'';position:absolute;inset:0;z-index:4;pointer-events:none;
+.shield{position:absolute;inset:0;z-index:9;background:transparent}
+/* smoked plastic + reflection on the door */
+.door::after{
+  content:'';position:absolute;inset:0;z-index:8;pointer-events:none;
   background:
-    linear-gradient(rgba(214,160,60,.13), rgba(120,40,90,.1)),
-    radial-gradient(circle at 18% 76%, rgba(200,215,200,.15) 0 7%, transparent 38%),
-    radial-gradient(circle at 86% 20%, rgba(200,215,200,.12) 0 5%, transparent 30%);
+    linear-gradient(118deg, transparent 30%, rgba(255,255,255,.1) 43%, rgba(255,255,255,.04) 48%, transparent 58%),
+    radial-gradient(120% 100% at 50% 0%, rgba(255,255,255,.07), transparent 45%),
+    linear-gradient(rgba(10,14,11,.32), rgba(10,14,11,.5));
 }
-.glass::after{
-  content:'';position:absolute;inset:-50%;z-index:5;pointer-events:none;opacity:.3;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23g)'/%3E%3C/svg%3E");
-  animation:grain .6s steps(3) infinite;
-}
-@keyframes grain{0%{transform:translate(0,0)}33%{transform:translate(-3%,2%)}66%{transform:translate(2%,-3%)}}
 
-#player{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:.3;filter:sepia(.5) saturate(.7)}
-.np{position:relative;z-index:6}
-.np .t{
-  font-family:var(--dev);font-weight:800;font-size:clamp(23px,4.2vw,40px);line-height:1.15;
-  color:#FFE6AE;text-shadow:0 0 26px rgba(209,154,46,.6), 2px 2px 0 rgba(0,0,0,.6);
+/* ---- the cassette ---- */
+.cassette{
+  position:absolute;z-index:5;left:8%;right:8%;top:11%;bottom:11%;
+  background:linear-gradient(165deg, rgba(38,36,32,.82), rgba(20,19,17,.88));
+  border:2px solid rgba(120,114,96,.55);
+  border-radius:5px;
+  box-shadow:0 10px 22px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.14);
+  display:flex;flex-direction:column;
+  transition:transform .35s ease, opacity .35s ease;
 }
-.np .a{font-family:var(--dev);font-size:clamp(14px,2.2vw,19px);color:#C9B489;margin-top:6px}
-.np .side{font-family:var(--mono);font-size:10px;letter-spacing:.34em;color:var(--brass);margin-bottom:11px}
+/* five screw dimples */
+.cassette .scr{position:absolute;width:5px;height:5px;border-radius:50%;background:rgba(0,0,0,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
+.cassette .scr.a{top:5px;left:5px}   .cassette .scr.b{top:5px;right:5px}
+.cassette .scr.c{bottom:5px;left:5px} .cassette .scr.d{bottom:5px;right:5px}
 
-/* ============ cassette deck ============ */
-.deck{
-  margin-top:9px;background:linear-gradient(to bottom,#CFC7AC,#A9A188);
-  border:5px outset #E2DAC0;padding:10px;
+/* handwritten label */
+.jcard{
+  margin:7px 7px 0;padding:5px 8px;flex:none;
+  background:linear-gradient(to bottom,#EFE6C8,#DCCFA8);
+  border:1px solid rgba(0,0,0,.35);border-radius:2px;
+  box-shadow:0 2px 5px rgba(0,0,0,.45);
+  min-height:52px;display:flex;flex-direction:column;justify-content:center;
 }
-.deck-row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
-.lcd{
-  flex:1;min-width:190px;background:var(--lcd-bg);border:3px inset #5C6B52;
-  padding:5px 9px;font-family:var(--lcdf);color:var(--lcd);
-  text-shadow:0 0 7px rgba(140,198,63,.75);
+.jcard .side{font-family:var(--mono);font-size:8px;letter-spacing:.3em;color:#8A7A50}
+.jcard .t{
+  font-family:var(--hand);font-weight:700;font-size:clamp(17px,2.5vw,25px);line-height:1.1;
+  color:#1E1A10;margin-top:1px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
-.lcd .l1{font-size:21px;line-height:1.15;white-space:nowrap;overflow:hidden}
-.lcd .l2{font-size:15px;color:#5E8C2E;letter-spacing:.16em;margin-top:2px}
-.keys{display:flex;gap:5px}
-.key{
-  min-width:46px;height:36px;background:linear-gradient(to bottom,#E6DEC4,#B2AA90);
-  border:4px outset #EFE8D2;display:grid;place-items:center;
+.jcard .a{font-family:var(--hand);font-weight:500;font-size:clamp(13px,1.8vw,17px);color:#5A4E33;line-height:1.1}
+/* Devanagari has no handwriting face — fall back to the serif */
+.jcard:lang(ne) .t{font-family:var(--dev)}
+
+/* window with spools */
+.window{
+  flex:1;margin:6px 12px 10px;position:relative;
+  background:rgba(6,8,6,.34);
+  border:1px solid rgba(0,0,0,.5);border-radius:3px;
+  display:flex;align-items:center;justify-content:space-around;
+  box-shadow:inset 0 2px 7px rgba(0,0,0,.6);
 }
-.key:active{border-style:inset}
-.key svg{width:15px;height:15px;fill:var(--ink)}
-.key.big{min-width:58px}
-.progress{
-  margin-top:8px;height:15px;background:var(--lcd-bg);border:3px inset #5C6B52;
-  position:relative;overflow:hidden;
+.spool{
+  position:relative;width:23%;aspect-ratio:1;border-radius:50%;
+  background:
+    radial-gradient(circle at 50% 50%, #C9C2AE 0 26%, rgba(0,0,0,0) 27%),
+    conic-gradient(#2A2620 0 8%, #6B6350 8% 16%, #2A2620 16% 24%, #6B6350 24% 32%,
+                   #2A2620 32% 40%, #6B6350 40% 48%, #2A2620 48% 56%, #6B6350 56% 64%,
+                   #2A2620 64% 72%, #6B6350 72% 80%, #2A2620 80% 88%, #6B6350 88% 100%);
+  box-shadow:inset 0 0 0 2px rgba(0,0,0,.6), 0 2px 6px rgba(0,0,0,.5);
 }
-.progress i{
-  display:block;height:100%;width:0;
-  background:repeating-linear-gradient(90deg,var(--lcd) 0 5px,transparent 5px 8px);
+/* the wound tape around each hub */
+.spool::before{
+  content:'';position:absolute;inset:-34%;border-radius:50%;
+  background:radial-gradient(circle, #241F18 0 46%, rgba(36,31,24,.15) 47%, transparent 62%);
+  z-index:-1;
 }
-.progress time{
-  position:absolute;right:6px;top:0;font-family:var(--lcdf);font-size:14px;color:var(--lcd);
+.playing .spool{animation:reel 2.6s linear infinite}
+.playing .spool.right{animation-duration:3.4s}
+@keyframes reel{to{transform:rotate(360deg)}}
+/* tape ribbon stretched between them */
+.ribbon{position:absolute;left:22%;right:22%;top:50%;height:15%;transform:translateY(-50%);background:linear-gradient(to bottom,#1C1812,#332C22);opacity:.85}
+
+/* cassette swap animation */
+.cassette.out{transform:translateY(115%) rotate(2deg);opacity:0}
+.cassette.in{transform:translateY(-115%) rotate(-2deg);opacity:0;transition:none}
+
+/* ---- meters + counter row ---- */
+.gauges{display:flex;gap:9px;margin-top:11px;align-items:stretch}
+.vu{
+  flex:1;position:relative;height:52px;overflow:hidden;
+  background:linear-gradient(to bottom,#E8DFBE,#C6BB94);
+  border:3px inset #8A8268;
 }
+.vu .scale{position:absolute;left:0;right:0;top:7px;text-align:center;font-family:var(--mono);font-size:7px;letter-spacing:.16em;color:#6B5F45}
+.vu .needle{
+  position:absolute;bottom:5px;left:50%;width:2px;height:34px;background:#8E1109;
+  transform-origin:50% 100%;transform:rotate(-42deg);transition:transform .18s ease-out;
+}
+.vu .pin{position:absolute;bottom:2px;left:50%;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:#4A4433}
+.counter-box{
+  flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  padding:0 10px;background:linear-gradient(to bottom,#BCB49A,#9A9179);border:3px inset #8A8268;
+}
+.counter-box small{font-family:var(--mono);font-size:7px;letter-spacing:.18em;color:#3E382A}
+.tapecount{display:flex;gap:2px}
+.tapecount b{
+  font-family:var(--lcdf);font-size:21px;color:#EFE6C8;background:#22201A;
+  padding:0 4px;min-width:17px;text-align:center;box-shadow:inset 0 2px 4px rgba(0,0,0,.7);
+}
+
+/* ---- transport keys ---- */
+.transport{display:flex;gap:6px;margin-top:11px}
+.tkey{
+  flex:1;height:44px;display:grid;place-items:center;gap:2px;
+  background:linear-gradient(to bottom,#EDE5CC,#B4AC90);
+  border:4px outset #F2ECD6;
+  box-shadow:0 4px 0 #7C755E, inset 0 1px 0 rgba(255,255,255,.7);
+  transition:transform .05s, box-shadow .05s;
+}
+.tkey:active,.tkey.down{transform:translateY(4px);box-shadow:0 0 0 #7C755E, inset 0 2px 5px rgba(0,0,0,.35)}
+.tkey svg{width:15px;height:15px;fill:#2E2A1E}
+.tkey em{font-family:var(--mono);font-style:normal;font-size:7px;letter-spacing:.14em;color:#4A4433}
+.tkey.power{flex:0 0 74px;background:linear-gradient(to bottom,#D8C6A0,#A08F6C)}
+.tkey.eject{flex:0 0 64px}
+
+.status{
+  margin-top:9px;font-family:var(--mono);font-size:9px;letter-spacing:.1em;
+  color:#4A4433;text-align:center;min-height:12px;
+}
+
+/* powered off */
+.deckunit.off .door{filter:brightness(.16) saturate(.2)}
+.deckunit.off .vu .needle{transform:rotate(-42deg) !important}
+.deckunit.off .tapecount b{color:#4A463A}
 
 /* ============ right column ============ */
 .calendar{background:var(--paper);text-align:center}
 .calendar .m{background:var(--red);color:#F5E4B8;font-family:var(--dev);font-weight:600;font-size:15px;padding:3px}
-.calendar .y{font-family:var(--dev);font-weight:800;font-size:40px;color:var(--maroon);line-height:1.05;padding-top:6px}
+.calendar .y{font-family:var(--dev);font-weight:800;font-size:38px;color:var(--maroon);line-height:1.05;padding-top:6px}
 .calendar .bs{font-family:var(--dev);font-size:12px;color:#6B5F45;padding-bottom:7px}
 .calendar .days{display:grid;grid-template-columns:repeat(7,1fr);gap:1px;padding:0 6px 8px}
 .calendar .days i{font-style:normal;font-family:var(--dev);font-size:10px;color:#5D5340;padding:1px 0}
 .calendar .days i.s{color:var(--red)}
 .calendar .days i.on{background:var(--red);color:var(--paper)}
-
 .counter{margin-top:9px;text-align:center}
 .counter p{font-family:var(--mono);font-size:10px;color:var(--maroon);margin-bottom:4px}
 .digits{display:inline-flex;gap:2px;background:var(--ink);padding:3px;border:3px inset #6E6650}
-.digits b{
-  font-family:var(--lcdf);font-size:20px;color:#F2C21E;background:#2A2317;
-  padding:0 3px;min-width:16px;text-align:center;
-}
-.viewbest{
-  margin-top:9px;font-family:var(--mono);font-size:9px;text-align:center;
-  color:var(--maroon);line-height:1.6;
-}
-
-/* ============ track table ============ */
-.tracks{margin:0 11px 11px;background:var(--paper);border:4px outset var(--paper-2)}
-.tracks h3{
-  font-family:var(--dev);font-weight:800;font-size:17px;text-align:center;
-  background:var(--maroon);color:var(--brass);padding:4px;border-bottom:3px ridge var(--brass);
-}
-.tracks .note{font-family:var(--mono);font-size:10px;color:var(--maroon);padding:6px 9px;line-height:1.5;border-bottom:1px solid #B5A882}
-table.list{width:100%;border-collapse:collapse}
-table.list th{
-  font-family:var(--mono);font-size:9px;letter-spacing:.2em;text-align:left;
-  background:var(--paper-2);padding:4px 8px;border-bottom:2px solid #8E8264;
-}
-table.list td{padding:6px 8px;font-family:var(--dev);font-size:16px;border-bottom:1px dotted #A2946F}
-table.list tr:nth-child(even) td{background:rgba(210,190,140,.32)}
-table.list tr.on td{background:#F2E23A}
-table.list tr{cursor:pointer}
-table.list tr:hover td{background:#F7EFB8}
-table.list td.n{font-family:var(--mono);font-size:11px;color:#6B5F45;width:26px}
-table.list td.d{font-family:var(--mono);font-size:11px;color:#6B5F45;text-align:right;width:44px}
-table.list td.a{color:#5A4E33;font-size:14px}
+.digits b{font-family:var(--lcdf);font-size:20px;color:#F2C21E;background:#2A2317;padding:0 3px;min-width:16px;text-align:center}
+.viewbest{margin-top:9px;font-family:var(--mono);font-size:9px;text-align:center;color:var(--maroon);line-height:1.6}
 
 /* ============ footer ============ */
-.foot{
-  padding:12px;text-align:center;background:var(--ink);border-top:4px ridge var(--brass);
-}
+.foot{padding:12px;text-align:center;background:var(--ink);border-top:4px ridge var(--brass)}
 .foot .ring{font-family:var(--mono);font-size:11px;color:var(--brass);margin-bottom:8px}
 .foot .ring a{color:#F2C21E}
-.foot .gb{
-  font-family:'Comic Sans MS','Comic Sans',cursive;font-size:13px;color:#F2E23A;margin-bottom:8px;
-}
+.foot .gb{font-family:'Comic Sans MS','Comic Sans',cursive;font-size:13px;color:#F2E23A;margin-bottom:8px}
 .foot .small{font-family:var(--mono);font-size:9px;color:#7E8D80;line-height:1.8}
 .foot .small a{color:#8FB8E8}
 
 /* ============ enter splash ============ */
-.enter{
-  position:fixed;inset:0;z-index:200;background:#050706;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
-  transition:opacity .5s;
-}
+.enter{position:fixed;inset:0;z-index:200;background:#050706;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .5s}
 .enter.off{opacity:0;pointer-events:none}
-.enter .line{
-  width:0;height:3px;background:#DFF7D8;box-shadow:0 0 26px 7px rgba(223,247,216,.85);
-  transition:width .45s ease;
-}
+.enter .line{width:0;height:3px;background:#DFF7D8;box-shadow:0 0 26px 7px rgba(223,247,216,.85);transition:width .45s ease}
 .enter .body{opacity:0;transition:opacity .4s .3s;text-align:center;padding:0 20px}
 .enter.ready .body{opacity:1}
 .enter.ready .line{width:min(560px,86%)}
-.enter h2{
-  font-family:var(--dev);font-weight:800;font-size:clamp(22px,5vw,38px);color:var(--brass);
-  text-shadow:3px 3px 0 var(--maroon);margin:26px 0 6px;
-}
+.enter h2{font-family:var(--dev);font-weight:800;font-size:clamp(22px,5vw,38px);color:var(--brass);text-shadow:3px 3px 0 var(--maroon);margin:26px 0 6px}
 .enter .hint{font-family:var(--mono);font-size:11px;color:#5E7A6C;letter-spacing:.24em;margin-bottom:26px}
-.enter button{
-  font-family:var(--serif);font-weight:bold;font-size:20px;
-  background:linear-gradient(to bottom,#E6DEC4,#A9A188);color:var(--maroon);
-  border:6px outset #F0E9D0;padding:9px 34px;letter-spacing:.1em;
-}
+.enter button{font-family:var(--serif);font-weight:bold;font-size:20px;background:linear-gradient(to bottom,#E6DEC4,#A9A188);color:var(--maroon);border:6px outset #F0E9D0;padding:9px 34px;letter-spacing:.1em}
 .enter button:active{border-style:inset}
 .enter .spk{font-family:var(--mono);font-size:11px;color:#F2E23A;margin-top:20px;animation:blink 1.2s steps(2) infinite}
 
@@ -327,8 +305,11 @@ table.list td.a{color:#5A4E33;font-size:14px}
   body{padding:6px}
   .crt{border-width:9px;border-radius:14px;padding:8px}
   .grid{grid-template-columns:1fr;gap:8px;padding:8px}
-  .stage{order:-1}
-  .lcd .l1{font-size:18px}
+  .deckwrap{order:-1}
+  .tkey em{display:none}
+  .transport{gap:4px}
+  .tkey.power{flex:0 0 54px}
+  .tkey.eject{flex:0 0 48px}
 }
 @media(prefers-reduced-motion:reduce){
   *{animation:none !important}
@@ -338,7 +319,6 @@ table.list td.a{color:#5A4E33;font-size:14px}
 </head>
 <body>
 
-<!-- ===== 90s enter splash + CRT power-on ===== -->
 <div class="enter" id="enter">
   <div class="line"></div>
   <div class="body">
@@ -364,7 +344,6 @@ table.list td.a{color:#5A4E33;font-size:14px}
 
   <div class="grid">
 
-    <!-- LEFT -->
     <div class="cell">
       <h3>दररेट</h3>
       <table class="rates">
@@ -381,41 +360,74 @@ table.list td.a{color:#5A4E33;font-size:14px}
       </div>
     </div>
 
-    <!-- CENTRE: mirror + deck -->
-    <div class="stage">
-      <div class="nowbar"><span>●</span> NOW PLAYING <span>●</span></div>
+    <!-- ============ CASSETTE DECK ============ -->
+    <div class="deckwrap">
+      <div class="deckunit" id="unit">
 
-      <div class="mirror">
-        <div class="glass">
+        <div class="brandplate">
+          <span class="bname">NAYA STYLE · STEREO CASSETTE DECK</span>
+          <span class="lamps">
+            <i class="lamp" id="lampPwr"></i>
+            <i class="lamp green" id="lampPlay"></i>
+          </span>
+        </div>
+
+        <div class="door" id="door">
           <div id="player" aria-label="Music player"></div>
-          <div class="np">
-            <div class="side" id="side">SIDE A · TRACK 01</div>
-            <div class="t" id="title">परेली</div>
-            <div class="a" id="artist">१९७४ ए.डी.</div>
+          <div class="cassette" id="cassette">
+            <i class="scr a"></i><i class="scr b"></i><i class="scr c"></i><i class="scr d"></i>
+            <div class="jcard">
+              <div class="side" id="side">SIDE A</div>
+              <div class="t" id="title">···</div>
+              <div class="a" id="artist"></div>
+            </div>
+            <div class="window">
+              <div class="ribbon"></div>
+              <div class="spool left"></div>
+              <div class="spool right"></div>
+            </div>
           </div>
+          <div class="shield"></div>
         </div>
-      </div>
 
-      <div class="deck">
-        <div class="deck-row">
-          <div class="keys">
-            <button class="key" id="prev" aria-label="Previous song">
-              <svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
-            <button class="key big" id="play" aria-label="Play or pause">
-              <svg id="pIcon" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></button>
-            <button class="key" id="next" aria-label="Next song">
-              <svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5l11 7-11 7z"/></svg></button>
+        <div class="gauges">
+          <div class="vu">
+            <div class="scale">L &nbsp; -20 &nbsp; -10 &nbsp; -5 &nbsp; 0 &nbsp; +3</div>
+            <div class="needle" id="vuL"></div><div class="pin"></div>
           </div>
-          <div class="lcd">
-            <div class="l1" id="lcdTitle">परेली</div>
-            <div class="l2" id="lcdState">■ STOPPED</div>
+          <div class="counter-box">
+            <small>TAPE COUNTER</small>
+            <div class="tapecount" id="tapecount"><b>0</b><b>0</b><b>0</b></div>
+          </div>
+          <div class="vu">
+            <div class="scale">R &nbsp; -20 &nbsp; -10 &nbsp; -5 &nbsp; 0 &nbsp; +3</div>
+            <div class="needle" id="vuR"></div><div class="pin"></div>
           </div>
         </div>
-        <div class="progress"><i id="bar"></i><time id="clock">0:00 / 4:32</time></div>
+
+        <div class="transport">
+          <button class="tkey power" id="power" aria-label="Power">
+            <svg viewBox="0 0 24 24"><path d="M11 3h2v10h-2z"/><path d="M17.8 5.5A8 8 0 1 1 6.2 5.5l1.4 1.4a6 6 0 1 0 8.8 0z"/></svg>
+            <em>POWER</em>
+          </button>
+          <button class="tkey" id="prev" aria-label="Rewind">
+            <svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg><em>REW</em>
+          </button>
+          <button class="tkey" id="play" aria-label="Play or pause">
+            <svg id="pIcon" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg><em>PLAY</em>
+          </button>
+          <button class="tkey" id="next" aria-label="Fast forward">
+            <svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5l11 7-11 7z"/></svg><em>F.FWD</em>
+          </button>
+          <button class="tkey eject" id="eject" aria-label="Eject and change tape">
+            <svg viewBox="0 0 24 24"><path d="M12 4l8 9H4zM4 16h16v3H4z"/></svg><em>EJECT</em>
+          </button>
+        </div>
+
+        <div class="status" id="status">■ STOPPED</div>
       </div>
     </div>
 
-    <!-- RIGHT -->
     <div class="cell">
       <h3>पात्रो</h3>
       <div class="calendar">
@@ -442,16 +454,6 @@ table.list td.a{color:#5A4E33;font-size:14px}
 
   </div>
 
-  <!-- track table -->
-  <div class="tracks">
-    <h3>आजको गीत सूची</h3>
-    <p class="note" id="listNote">LOADING PLAYLIST FROM YOUTUBE...</p>
-    <table class="list">
-      <thead><tr><th></th><th>SONG</th><th style="text-align:right"></th></tr></thead>
-      <tbody id="tbody"></tbody>
-    </table>
-  </div>
-
   <div class="foot">
     <div class="ring">◄ <a href="#">PREV</a> · 90s NEPAL WEB RING · <a href="#">NEXT</a> ►</div>
     <div class="gb">✎ Sign my guestbook!</div>
@@ -468,199 +470,193 @@ table.list td.a{color:#5A4E33;font-size:14px}
 
 <script>
 /* ==========================================================
-   NAYA STYLE SALOON — playlist edition
-
-   To add songs: add them to your YouTube playlist.
-   Nothing in this file needs to change ever again.
+   NAYA STYLE SALOON — cassette deck edition
+   Add songs to your YouTube playlist. Nothing here changes.
    ========================================================== */
 
 /* ↓↓↓ PASTE YOUR YOUTUBE PLAYLIST ID BETWEEN THE QUOTES ↓↓↓ */
 const PLAYLIST_ID = 'PLQXkZgPYLx6Y';
 /* ↑↑↑ e.g. 'PLrAKWdKtQwPqZ8vX3nT2mLbY5cH1jR9sD' ↑↑↑ */
 
-const SHUFFLE = false;   // set to true to randomise the order
+const SHUFFLE = false;
 
-/* OPTIONAL — nicer names than YouTube's.
-   Key is the video ID, value is what the site shows.
-   Anything not listed here falls back to the YouTube title. */
+/* OPTIONAL — proper names instead of YouTube's.
+   Key is the video ID (the part after v= in the URL). */
 const TITLES = {
-  // 'dQw4w9WgXcQ': { t:'परेली', a:'१९७४ ए.डी.' },
+  // 'OoDbF9E9ZbA': { t:'माथि माथि सैलुङ्गेमा', a:'कुन्ती मोक्तान' },
 };
 
-let player = null, ids = [], meta = {}, ticker = null, ready = false;
+let player=null, ready=false, powered=true, lastId='', ticker=null, vuTimer=null, count=0;
 const $ = s => document.querySelector(s);
-const fmt = s => Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
 
-/* visitor counter — odometer digits */
 (function(){
-  const n = String(Math.floor(4000 + Math.random()*900)).padStart(6,'0');
-  $('#hits').innerHTML = n.split('').map(d => `<b>${d}</b>`).join('');
+  const n = String(Math.floor(4000+Math.random()*900)).padStart(6,'0');
+  $('#hits').innerHTML = n.split('').map(d=>`<b>${d}</b>`).join('');
 })();
 
-/* strip YouTube's clutter: "| Official Video", "(HD)", "[Full Song]" */
 function clean(s){
   if(!s) return '';
-  return s
-    .replace(/[\(\[][^\)\]]*(official|video|audio|hd|4k|lyric|full|song|mv|remaster)[^\)\]]*[\)\]]/gi,'')
-    .replace(/\s*\|.*$/,'')
-    .replace(/\s*[-–—]\s*(official|full|lyrical).*$/i,'')
-    .replace(/\s{2,}/g,' ')
-    .trim();
+  return s.replace(/[\(\[][^\)\]]*(official|video|audio|hd|4k|lyric|full|song|mv|remaster)[^\)\]]*[\)\]]/gi,'')
+          .replace(/\s*\|.*$/,'')
+          .replace(/\s*[-–—]\s*(official|full|lyrical).*$/i,'')
+          .replace(/\s{2,}/g,' ').trim();
 }
+const isDev = s => /[\u0900-\u097F]/.test(s || '');
 
-function nameFor(id){
-  if(TITLES[id]) return TITLES[id];
-  if(meta[id])   return meta[id];
-  return null;
-}
-
-/* ---------- YouTube boot ---------- */
+/* ---------- YouTube ---------- */
 function onYouTubeIframeAPIReady(){
   if(!PLAYLIST_ID){
     $('#title').textContent = 'प्लेलिस्ट आईडी छैन';
-    $('#artist').textContent = 'Add your playlist ID at the top of index.html';
-    $('#listNote').textContent = 'NO PLAYLIST ID SET — see the top of the script in index.html';
+    $('#status').textContent = 'NO PLAYLIST ID SET — see the top of the script in index.html';
     return;
   }
-  player = new YT.Player('player', {
+  player = new YT.Player('player',{
     playerVars:{
-      listType:'playlist',
-      list:PLAYLIST_ID,
-      controls:0, modestbranding:1, rel:0, playsinline:1, autoplay:0
+      listType:'playlist', list:PLAYLIST_ID,
+      controls:0, modestbranding:1, rel:0, playsinline:1, autoplay:0,
+      iv_load_policy:3, disablekb:1, fs:0, cc_load_policy:0
     },
     events:{ onReady:onReady, onStateChange:onState, onError:onErr }
   });
 }
-
 function onReady(){
   ready = true;
   player.setLoop(true);
   if(SHUFFLE) player.setShuffle(true);
-  grabList();
+  $('#lampPwr').classList.add('on');
+  $('#status').textContent = '■ READY — PRESS PLAY';
 }
-
-/* the playlist array isn't there instantly — poll for it */
-function grabList(tries){
-  tries = tries || 0;
-  const list = player.getPlaylist();
-  if(list && list.length){
-    ids = list;
-    buildTable();
-    $('#listNote').textContent = ids.length + ' SONGS IN TODAY\'S PLAYLIST · UPDATED FROM YOUTUBE';
-  } else if(tries < 25){
-    setTimeout(() => grabList(tries+1), 400);
-  } else {
-    $('#listNote').textContent = 'COULD NOT LOAD PLAYLIST — check the ID, and that the playlist is Public or Unlisted';
-  }
-}
-
-function buildTable(){
-  const tbody = $('#tbody');
-  tbody.innerHTML = '';
-  ids.forEach((id,i) => {
-    const nm = nameFor(id);
-    const row = document.createElement('tr');
-    row.dataset.id = id;
-    row.innerHTML = `<td class="n">${String(i+1).padStart(2,'0')}</td>
-      <td class="song">${nm ? nm.t : '—'}<br><span class="a">${nm ? nm.a : ''}</span></td>
-      <td class="d"></td>`;
-    row.addEventListener('click', () => { player.playVideoAt(i); player.playVideo(); });
-    tbody.appendChild(row);
-  });
-  markCurrent();
-}
-
-/* ---------- now playing ---------- */
 function onState(e){
   const s = e.data;
   if(s === YT.PlayerState.PLAYING){
-    $('#lcdState').textContent = '▶ PLAYING';
-    $('#pIcon').innerHTML = '<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>';
-    startTicker();
+    setPlaying(true);
+    $('#status').textContent = '▶ PLAYING';
   } else if(s === YT.PlayerState.PAUSED){
-    $('#lcdState').textContent = '❚❚ PAUSED';
-    $('#pIcon').innerHTML = '<path d="M7 4l13 8-13 8z"/>';
-    clearInterval(ticker);
+    setPlaying(false);
+    $('#status').textContent = '❚❚ PAUSED';
   } else if(s === YT.PlayerState.BUFFERING){
-    $('#lcdState').textContent = '·· LOADING';
+    $('#status').textContent = '·· LOADING TAPE';
   }
   if(s === YT.PlayerState.PLAYING || s === YT.PlayerState.BUFFERING) showTrack();
 }
+function onErr(){
+  $('#status').textContent = '!! TAPE JAMMED — SKIPPING';
+  setTimeout(() => { player.nextVideo(); player.playVideo(); }, 800);
+}
 
+/* ---------- spools, lamps, meters ---------- */
+function setPlaying(on){
+  $('#door').classList.toggle('playing', on);
+  $('#lampPlay').classList.toggle('on', on);
+  $('#play').classList.toggle('down', on);
+  $('#pIcon').innerHTML = on
+    ? '<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>'
+    : '<path d="M7 4l13 8-13 8z"/>';
+  clearInterval(vuTimer); clearInterval(ticker);
+  if(on){
+    vuTimer = setInterval(swingNeedles, 170);
+    ticker  = setInterval(updateCounter, 900);
+  } else {
+    $('#vuL').style.transform = 'rotate(-38deg)';
+    $('#vuR').style.transform = 'rotate(-38deg)';
+  }
+}
+function swingNeedles(){
+  const a = -34 + Math.random()*54;
+  const b = -34 + Math.random()*54;
+  $('#vuL').style.transform = `rotate(${a}deg)`;
+  $('#vuR').style.transform = `rotate(${b}deg)`;
+}
+function updateCounter(){
+  if(!player || !player.getCurrentTime) return;
+  count = Math.floor(player.getCurrentTime() * 1.6) % 1000;
+  $('#tapecount').innerHTML = String(count).padStart(3,'0').split('').map(d=>`<b>${d}</b>`).join('');
+}
+
+/* ---------- tape change ---------- */
 function showTrack(){
   const d = player.getVideoData ? player.getVideoData() : null;
   if(!d || !d.video_id) return;
   const id = d.video_id;
+  if(id === lastId) return;          /* same tape, nothing to swap */
+  const first = lastId === '';
+  lastId = id;
 
-  /* remember YouTube's own title so the table fills in as songs play */
-  if(!meta[id] && d.title){
-    meta[id] = { t: clean(d.title), a: (d.author || '').replace(/\s*-\s*Topic$/,'') };
-    const row = document.querySelector(`tr[data-id="${id}"] .song`);
-    if(row && !TITLES[id]) row.innerHTML = `${meta[id].t}<br><span class="a">${meta[id].a}</span>`;
-  }
-
-  const nm = nameFor(id) || { t: clean(d.title), a: d.author || '' };
-  $('#title').textContent  = nm.t;
-  $('#artist').textContent = nm.a;
-  $('#lcdTitle').textContent = nm.t;
-
+  const nm = TITLES[id] || { t: clean(d.title), a: (d.author||'').replace(/\s*-\s*Topic$/,'') };
   const i = player.getPlaylistIndex();
-  const half = Math.ceil((ids.length || 2) / 2);
-  $('#side').textContent = `SIDE ${i < half ? 'A' : 'B'} · TRACK ${String(i+1).padStart(2,'0')}`;
-  markCurrent();
+  const total = (player.getPlaylist() || []).length || 2;
+
+  const write = () => {
+    const card = $('#cassette').querySelector('.jcard');
+    card.setAttribute('lang', isDev(nm.t) ? 'ne' : 'en');
+    $('#title').textContent  = nm.t || '···';
+    $('#artist').textContent = nm.a || '';
+    $('#side').textContent   = `SIDE ${i < Math.ceil(total/2) ? 'A' : 'B'} · TRACK ${String(i+1).padStart(2,'0')}`;
+  };
+
+  if(first){ write(); return; }
+  swapTape(write);
 }
 
-function markCurrent(){
-  if(!player || !player.getPlaylistIndex) return;
-  const i = player.getPlaylistIndex();
-  [...$('#tbody').children].forEach((r,n) => r.classList.toggle('on', n === i));
-}
-
-/* a video with embedding switched off: skip past it */
-function onErr(){
-  $('#lcdState').textContent = '!! SKIPPING';
-  setTimeout(() => { player.nextVideo(); player.playVideo(); }, 700);
-}
-
-/* ---------- progress ---------- */
-function startTicker(){
-  clearInterval(ticker);
-  ticker = setInterval(() => {
-    if(!player.getDuration) return;
-    const cur = player.getCurrentTime() || 0;
-    const dur = player.getDuration() || 0;
-    if(!dur) return;
-    $('#bar').style.width = Math.min(100,(cur/dur)*100)+'%';
-    $('#clock').textContent = `${fmt(cur)} / ${fmt(dur)}`;
-  }, 500);
+function swapTape(write){
+  const c = $('#cassette');
+  $('#status').textContent = '⏏ CHANGING TAPE';
+  c.classList.add('out');                       /* old tape drops out */
+  setTimeout(() => {
+    write();
+    c.classList.remove('out');
+    c.classList.add('in');                      /* new one waits above */
+    requestAnimationFrame(() => {
+      c.classList.remove('in');                 /* and slides down in */
+    });
+  }, 380);
 }
 
 /* ---------- buttons ---------- */
 $('#play').addEventListener('click', () => {
-  if(!ready) return;
+  if(!ready || !powered) return;
   player.getPlayerState() === YT.PlayerState.PLAYING ? player.pauseVideo() : player.playVideo();
 });
-$('#next').addEventListener('click', () => { if(ready){ player.nextVideo(); player.playVideo(); } });
+$('#next').addEventListener('click', () => {
+  if(!ready || !powered) return;
+  player.nextVideo(); player.playVideo();
+});
 $('#prev').addEventListener('click', () => {
-  if(!ready) return;
+  if(!ready || !powered) return;
   if(player.getCurrentTime() > 3) player.seekTo(0);
   else { player.previousVideo(); player.playVideo(); }
 });
+$('#eject').addEventListener('click', () => {
+  if(!ready || !powered) return;
+  player.nextVideo(); player.playVideo();
+});
+$('#power').addEventListener('click', () => {
+  powered = !powered;
+  $('#unit').classList.toggle('off', !powered);
+  $('#lampPwr').classList.toggle('on', powered);
+  if(!powered){
+    if(ready) player.pauseVideo();
+    setPlaying(false);
+    $('#status').textContent = '○ POWER OFF';
+  } else {
+    $('#status').textContent = '■ READY — PRESS PLAY';
+  }
+});
 
 document.addEventListener('keydown', e => {
-  if(!ready || e.target.closest('button,tr')) return;
+  if(e.target.closest('button')) return;
   if(e.code === 'Space'){ e.preventDefault(); $('#play').click(); }
   if(e.code === 'ArrowRight') $('#next').click();
   if(e.code === 'ArrowLeft')  $('#prev').click();
 });
 
-/* ---------- CRT power-on ---------- */
+/* ---------- power-on ---------- */
 setTimeout(() => $('#enter').classList.add('ready'), 260);
 $('#enterBtn').addEventListener('click', () => {
   $('#enter').classList.add('off');
   setTimeout(() => {
     $('#enter').style.display = 'none';
-    if(ready) player.playVideo();     /* the click is the gesture browsers require */
+    if(ready) player.playVideo();
   }, 520);
 });
 </script>
